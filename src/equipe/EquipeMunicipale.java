@@ -7,6 +7,8 @@ public class EquipeMunicipale {
 	private Elu elu;
 	private Expert listeExperts[]; // voir si faire une array list à la place
 
+	// voir si ajouter attribut liste avec les 3 budgets
+	
 	public EquipeMunicipale(){
 	}
 	
