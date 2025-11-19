@@ -63,9 +63,9 @@ public class VersSacADos {
 		}
 		
 		//lire la matrice de contraintes de taille (k*n)
-		int couts [][]= new int [n][k];// a voir si inverser k et n parce que dans le sujet c'est (k*n) mais dans les fichiers c (n*k)
-		for(int i=0; i<n; i++) {//pour chaque objet
-			for(int j=0; j<k; j++) {//lire les k couts
+		int couts [][]= new int [k][n];// a voir si inverser k et n parce que dans le sujet c'est (k*n) mais dans les fichiers c (n*k)
+		for(int i=0; i<k; i++) {//pour chaque objet
+			for(int j=0; j<n; j++) {//lire les k couts
 				couts[i][j]=s.nextInt();
 			}
 		}
@@ -84,7 +84,7 @@ public class VersSacADos {
 			int utilite= utilites[i];
 			int[] coutsParO = new int[k];
 			for(int j=0; j<k; j++) {
-				coutsParO[j]=couts[i][j];
+				coutsParO[j]=couts[j][i];
 			}
 			listeObjets.add(new Objet(utilite,coutsParO));
 		}
