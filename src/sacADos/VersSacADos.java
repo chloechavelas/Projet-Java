@@ -1,5 +1,6 @@
 package sacADos;
 
+import equipe.Projet;
 import java.io.File;// donne accès à la classe File qui permet de représenter un fichier
 import java.io.FileNotFoundException;// donne acces au type d'erreur FileNotFoundException
 import java.util.ArrayList;
@@ -14,7 +15,7 @@ public class VersSacADos {
 	public Objet ProjetVersObjet(Projet P){
 			
 		int utiliteP = P.benefice ; // voir si mettre autre chose pour utilité
-		int[] coutsP = {P.coutEnvironnement, P.coutSocial, P.coutEco}; // voir si modifier ordre coût
+		int[] coutsP = {P.coutEco, P.coutEnvironnement, P.coutSocial}; // voir si modifier ordre coût
 			
 		Objet O = new Objet(utiliteP,coutsP); // voir si ajouter id
 			
@@ -24,8 +25,8 @@ public class VersSacADos {
 	// on appelle ProjetVersObjet sur chaque projet de la liste et on ajoute l'objet sortant à la liste P de projet
 	// dimension = taille liste
 	//
-	public SacADos ProjetVersSacADos(ArrayList<Projet> projets, int[3] budgets){ // voir si garder array list + lien entre attrbut projet et equipemunicipale
-			
+	public SacADos ProjetVersSacADos(ArrayList<Projet> projets, int[] budgets){ // voir si garder array list + lien entre attrbut projet et equipemunicipale
+		//chloe:jai enleve 3 dans largument int[3] budgets et ca a marche
 		ArrayList<Objet> listeProjetO = new ArrayList<>();
 			
 		//for (int i = 0; i < projets.size(); i++) {

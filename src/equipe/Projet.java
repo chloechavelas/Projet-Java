@@ -12,6 +12,18 @@ public class Projet {
 	public Projet(){
 	}
 
+	/**
+     * Constructeur permettant de créer un projet complet.
+     *
+     * @param titre nom du projet
+     * @param description description textuelle
+     * @param secteur secteur concerné
+     * @param benefice bénéfice attendu
+     * @param coutSocial coût social
+     * @param coutEco coût économique
+     * @param coutEnvironnement coût environnemental
+     */
+	
 	public Projet(String titre, String description,  Secteur secteur, int benefice, int coutSocial, int coutEco, int coutEnvironnement){
 
 		this.titre = titre;
@@ -23,10 +35,15 @@ public class Projet {
 		this.coutEnvironnement = coutEnvironnement;
 
 	}
-
-	
-	
-
+	@Override
+	public String toString() {
+	    return "Projet : " + titre +
+	    		"\n * Description :" + description +
+	           " \n * Secteur : " + secteur +
+	           " \n * Bénéfice : " + benefice +
+	           " \n * Coûts Social/Eco/Env : " +
+	           coutSocial + "/" + coutEco + "/" + coutEnvironnement ;
+	}
 	
 
 }

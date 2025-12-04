@@ -1,15 +1,34 @@
 package equipe;
 
+/**
+ * Classe représentant une équipe municipale composée :
+ * - de trois évaluateurs (éco, social, environnemental),
+ * - d'un élu,
+ * - d'une liste d'experts.
+ */
+
 public class EquipeMunicipale {
 	private Evaluateur evaluateur1;
 	private Evaluateur evaluateur2;
 	private Evaluateur evaluateur3;
 	private Elu elu;
-	private Expert listeExperts[]; // voir si faire une array list à la place
-
+	private Expert listeExperts[]; 
+	
+	/**
+     * Constructeur vide (utilisé pour créer une équipe non initialisée).
+     */
 	public EquipeMunicipale(){
 	}
 	
+	/**
+     * Constructeur complet permettant d'initialiser une équipe municipale.
+     *
+     * @param evaluateur1 évaluateur économique
+     * @param evaluateur2 évaluateur social
+     * @param evaluateur3 évaluateur environnemental
+     * @param elu élu responsable
+     * @param listeExperts liste d'experts consultables
+     */	
 	public EquipeMunicipale(Evaluateur evaluateur1, Evaluateur evaluateur2, Evaluateur evaluateur3, Elu elu, Expert listeExperts[]){
 
 		this.evaluateur1 = evaluateur1;
@@ -17,15 +36,5 @@ public class EquipeMunicipale {
 		this.evaluateur3 = evaluateur3;
 		this.elu = elu;
 		this.listeExperts = listeExperts; 
-
-
 	}
-	
-	public boolean projetValide(Evaluateur evaluateur1, Evaluateur evaluateur2, Evaluateur evaluateur3, Elu elu, Expert listeExperts[], Projet projet){
-	}
-
-	
-
-
-
 }

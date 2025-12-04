@@ -1,0 +1,62 @@
+package solveur.glouton;
+
+import sacADos.Objet; 
+
+import java.util.Comparator;
+import java.util.Random;
+/**
+* Comparator utilisé pour la méthode gloutonne par ajout.
+* Il compare deux objets en calculant une fonction d’intérêt
+* (utilité / somme des coûts) afin de déterminer lequel est
+* prioritaire. En cas d’égalité, on départage d’abord sur le
+* coût environnemental, puis sur le coût social, et enfin au
+* hasard si tout est identique.
+*/
+/**
+* @author Zein
+* @version 1
+*
+**/
+
+
+public class GloutonAjoutComparator implements  Comparator<Objet> {
+	 private Random random = new Random();
+	 
+	 /** calcul l'"intérêt" de l'objet en suivant la règle suivante : f(o1) = utilite(o1)/(cout0(o1) + cout1(o1) + cout2(o1))
+	  * @param o objet dont on souhaite calculer l'"intérêt"
+	  * @return intérêt de l'objet o selon formule ci-dessus
+	  * */
+
+	 private double interet(Objet o){
+		 int[] c = o.getCouts();
+		 int somme = c[0] + c[1] + c[2];
+		 if (somme == 0) {
+			 System.out.println("ERREUR : somme des coûts = 0 pour l'objet " + o.getId());
+	         //return false; voir chapitre gestion des erreurs
+	      }
+		 return (double) o.getUtilite() / somme;
+	 }
+	 
+	 /** compare deux objets o1 et o2 en suivant la règle suivante : o1 est plus intéressant que o2 si interet(o1) > interet(o2)
+	  * @param o1 premier objet que l'on souhaite comparer
+	  * @param o2 deuxième objet que l'on souhaite comparer
+	  * @return -1 si l'objet 1 est considéré comme plus intéressant que l'objet 2 et 1 sinon
+	  **/ 
+	 @Override
+	 public int compare(Objet o1, Objet o2) {
+		 double f1 = interet(o1);
+	     double f2 = interet(o2);
+	     if (f1 > f2) return -1; 
+	     if (f1 < f2) return 1; 
+	     int env1 = o1.getCouts()[1];//on considere que le cout env est le deuxieme de la liste des couts
+	     int env2 = o2.getCouts()[1];
+	     if (env1 < env2) return -1; 
+	     if (env1 > env2) return 1;
+	     int soc1 = o1.getCouts()[2];//on considere que le cout soc ->3eme de la liste couts
+	     int soc2 = o2.getCouts()[2];
+	     if (soc1 < soc2) return -1;
+	     if (soc1 > soc2) return 1;
+	     return random.nextBoolean() ? -1 : 1;
+	 }
+
+}

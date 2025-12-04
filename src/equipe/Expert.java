@@ -1,8 +1,18 @@
 package equipe;
 
 public class Expert extends Personne{
-	private Secteur[] listeSecteur; // voir si faire arraylist à la place
 	
+    /** Liste des secteurs dans lesquels l'expert est compétent. */
+	private Secteur[] listeSecteur; 
+	
+	 /**
+     * Constructeur permettant de créer un expert.
+     *
+     * @param nom nom de l'expert
+     * @param prenom prénom de l'expert
+     * @param age âge de l'expert
+     * @param listeSecteur secteurs d'expertise
+     */
 	public Expert(String nom, String prenom, int age, Secteur[] listeSecteur){
 
 		super(nom, prenom, age);
@@ -10,9 +20,16 @@ public class Expert extends Personne{
 
 
 	}
-
-
-	public Projet propositionProjet(Projet projet){} // à compléter
 	
+	@Override
+	public String toString() {
+	    String secteurs = "";
+	    if (listeSecteur != null) {
+	        for (Secteur s : listeSecteur) {
+	            secteurs += s + " ";
+	        }
+	    }
+	    return "Expert : " + super.toString() + " | Secteurs : " + secteurs;
+	}	
 
 }
