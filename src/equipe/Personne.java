@@ -30,6 +30,7 @@ public abstract class Personne {
 		this.nom = nom;
 		this.prenom = prenom;
 		this.age = age;
+		
 
 
 	}
