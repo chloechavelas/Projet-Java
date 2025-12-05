@@ -44,6 +44,6 @@ public class Projet {
 	           " \n * Coûts Social/Eco/Env : " +
 	           coutSocial + "/" + coutEco + "/" + coutEnvironnement ;
 	}
-	
+	//voir si modifie sur git 
 
 }
