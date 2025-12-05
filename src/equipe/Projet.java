@@ -43,7 +43,6 @@ public class Projet {
 	           " \n * Bénéfice : " + benefice +
 	           " \n * Coûts Social/Eco/Env : " +
 	           coutSocial + "/" + coutEco + "/" + coutEnvironnement ;
-	}
-	//voir si modifie sur git 
+	} 
 
 }
