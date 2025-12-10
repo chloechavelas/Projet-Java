@@ -17,5 +17,7 @@ public class Elu extends Personne{
 	public String toString() {
 	    return "Élu : " + super.toString();
 	}
+	
+	//on espere que ca va marchermaintenant 
 
 }
