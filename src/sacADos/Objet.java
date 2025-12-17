@@ -9,7 +9,7 @@ package sacADos;
 public class Objet {
 
 	private int utilite;
-	private int[] couts = new int[3];
+	private int[] couts = new int[3];// a enlever 
 	private int id; // identifiant
 	private static int count = 0;
 	

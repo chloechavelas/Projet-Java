@@ -21,6 +21,11 @@ import java.util.Random;
 
 public class GloutonAjoutComparator implements  Comparator<Objet> {
 	 private Random random = new Random();
+	 private final int k;
+	 
+	 public GloutonAjoutComparator(int k) {
+		 this.k = k;
+	 }
 	 
 	 /** calcul l'"intérêt" de l'objet en suivant la règle suivante : f(o1) = utilite(o1)/(cout0(o1) + cout1(o1) + cout2(o1))
 	  * @param o objet dont on souhaite calculer l'"intérêt"
@@ -29,7 +34,10 @@ public class GloutonAjoutComparator implements  Comparator<Objet> {
 
 	 private double interet(Objet o){
 		 int[] c = o.getCouts();
-		 int somme = c[0] + c[1] + c[2];
+		 int somme=0;
+		 for(int i=0; i<c.length; i++) {	 
+			 somme += c[i];
+		 }
 		 if (somme == 0) {
 			 System.out.println("ERREUR : somme des coûts = 0 pour l'objet " + o.getId());
 	         //return false; voir chapitre gestion des erreurs
@@ -46,16 +54,21 @@ public class GloutonAjoutComparator implements  Comparator<Objet> {
 	 public int compare(Objet o1, Objet o2) {
 		 double f1 = interet(o1);
 	     double f2 = interet(o2);
+	     
 	     if (f1 > f2) return -1; 
 	     if (f1 < f2) return 1; 
-	     int env1 = o1.getCouts()[1];//on considere que le cout env est le deuxieme de la liste des couts
-	     int env2 = o2.getCouts()[1];
-	     if (env1 < env2) return -1; 
-	     if (env1 > env2) return 1;
-	     int soc1 = o1.getCouts()[2];//on considere que le cout soc ->3eme de la liste couts
-	     int soc2 = o2.getCouts()[2];
-	     if (soc1 < soc2) return -1;
-	     if (soc1 > soc2) return 1;
+	     
+	     if (k==3) {//si la dimension du budget est de 3
+	    	 int env1 = o1.getCouts()[1];//on considere que le cout env est le deuxieme de la liste des couts
+	    	 int env2 = o2.getCouts()[1];
+	    	 if (env1 < env2) return -1; 
+	    	 if (env1 > env2) return 1;
+	    	 
+	    	 int soc1 = o1.getCouts()[2];//on considere que le cout soc ->3eme de la liste couts
+	    	 int soc2 = o2.getCouts()[2];
+	    	 if (soc1 < soc2) return -1;
+	    	 if (soc1 > soc2) return 1;
+	    }
 	     return random.nextBoolean() ? -1 : 1;
 	 }
 

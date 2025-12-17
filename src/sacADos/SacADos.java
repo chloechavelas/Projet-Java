@@ -12,7 +12,7 @@ import java.util.List;
 
 public class SacADos {
 	private int dimension;
-	private int[] budgets = new int[3]; 
+	private int[] budgets; 
 	private List<Objet> objets = new ArrayList<>();
 	
 	

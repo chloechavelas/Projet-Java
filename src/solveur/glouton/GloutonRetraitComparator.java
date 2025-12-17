@@ -41,23 +41,23 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 	 */
 
 	private List<Integer> calculerL() {
-		int[] somme = new int[3];
+		int[] somme = new int[budgets.length];
 	
 		// somme de tous les coûts dans S
 		for (Objet o : S) {
 			int[] c = o.getCouts();
-			somme[0] += c[0];
-			somme[1] += c[1];
-			somme[2] += c[2];
+			for(int i=0;i<budgets.length;i++) {
+				somme[i]+=c[i];
+			}
 		}
 	
 		// calcul des dépassements
 
-		int[] depasse = new int[3];
+		int[] depasse = new int[budgets.length];
 		depasse[0]=somme[0]-budgets[0];
 		int maxDep= depasse[0];
 		
-		for (int i = 1; i < 3; i++) {
+		for (int i = 1; i < budgets.length; i++) {
 			depasse[i] = somme[i] - budgets[i];
 		    if (depasse[i] > maxDep) {
 		    	maxDep = depasse[i];
@@ -65,7 +65,7 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 		}
 		// construire L = dimensions où le dépassement est maximum
 		List<Integer> L = new ArrayList<>();
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < budgets.length; i++) {
 			if (depasse[i] == maxDep) {
 				L.add(i);
 			}

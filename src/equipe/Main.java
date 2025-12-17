@@ -13,7 +13,7 @@ import sacADos.Objet;
 import solveur.glouton.GloutonAjoutComparator;
 import solveur.glouton.GloutonAjoutSolver;
 import solveur.glouton.GloutonRetraitSolver;
-
+import sacADos.SacADos;
 
 public class Main {
 
@@ -95,6 +95,7 @@ public class Main {
             o.afficherObjet();
         }
 
+       
         
     // 4) Budgets CHOISIS POUR QUE LES DEUX MÉTHODES DONNENT DES SOLUTIONS DIFFÉRENTES
         int[] budgets = {7, 6, 4}; // [eco, env, soc]
@@ -102,15 +103,16 @@ public class Main {
                 + budgets[0] + ", " + budgets[1] + ", " + budgets[2] + "]");
 
     // 5) Glouton par AJOUT
-        GloutonAjoutComparator compAjout = new GloutonAjoutComparator();
+        GloutonAjoutComparator compAjout = new GloutonAjoutComparator(3);
         GloutonAjoutSolver ajoutSolver = new GloutonAjoutSolver(compAjout);
-
-        List<Objet> solAjout = ajoutSolver.solve(objets, budgets);
+        SacADos sac = new SacADos(3, budgets, objets);
+        
+        SacADos solAjout = ajoutSolver.solve(sac);
                
         System.out.println("\n\n*** SOLUTION GLOUTONNE PAR AJOUT ***");
         int utilTotAjout = 0;
         int[] coutsTotAjout = {0, 0, 0};
-        for (Objet o : solAjout) {
+        for (Objet o : solAjout.getObjets()) {
             o.afficherObjet();
             utilTotAjout += o.getUtilite();
             int[] c = o.getCouts();
@@ -127,12 +129,12 @@ public class Main {
         
     // 6) Glouton par RETRAIT
         GloutonRetraitSolver retraitSolver = new GloutonRetraitSolver(ajoutSolver);
-        List<Objet> solRetrait = retraitSolver.solve(objets, budgets);
+        SacADos solRetrait = retraitSolver.solve(sac);
 
         System.out.println("\n\n*** SOLUTION GLOUTONNE PAR RETRAIT ***");
         int utilTotRetrait = 0;
         int[] coutsTotRetrait = {0, 0, 0};
-        for (Objet o : solRetrait) {
+        for (Objet o : solRetrait.getObjets()) {
             o.afficherObjet();
             utilTotRetrait += o.getUtilite();
             int[] c = o.getCouts();
