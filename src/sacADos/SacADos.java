@@ -11,8 +11,10 @@ import java.util.List;
 * */
 
 public class SacADos {
-	private int dimension; // à inialiser à 3 par défaut ou bien on initialise justement la liste de budgets en fonction de la dimension ? (voir si ça implique d'autres changements)
-	private int[] budgets = new int[3]; 
+
+	private int dimension;
+	private int[] budgets; 
+
 	private List<Objet> objets = new ArrayList<>();
 	
 	

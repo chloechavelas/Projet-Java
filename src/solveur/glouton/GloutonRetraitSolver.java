@@ -8,8 +8,10 @@ package solveur.glouton;
 * la solution avec les objets encore utiles qui rentrent dans les budgets.
 */
 import sacADos.Objet;
+import sacADos.SacADos;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 /**
  * Classe implémentant la stratégie gloutonne par retrait :
@@ -45,7 +47,7 @@ public class GloutonRetraitSolver{
 	 * Utilise un tri par sélection (selection sort).
 	 * @param liste liste des objets à trier
 	 * @param comp comparator définissant l'ordre du retrait
-	 */
+	
 	
 	private void triRetrait(List<Objet> liste, GloutonRetraitComparator comp) {
 		int n = liste.size();
@@ -62,6 +64,7 @@ public class GloutonRetraitSolver{
 	        liste.set(indexMoinsBon, courant);
 	    }
 	}
+	*/
 	
 	/**
 	 * Calcule la somme des coûts (economique, environnemental, social)
@@ -70,12 +73,12 @@ public class GloutonRetraitSolver{
 	 * @return tableau contenant les 3 sommes
 	 */
 
-	public int[] Sommecouts(List<Objet> objets) {
-		int[] somme = new int[3];
+	public int[] Sommecouts(List<Objet> objets, int k) {
+		int[] somme = new int[k];
 		for (Objet o : objets) {
-	    	somme[0] += o.getCouts()[0];
-	        somme[1] += o.getCouts()[1]; 
-	        somme[2] += o.getCouts()[2];
+	    	for(int i=0; i<k;i++) {
+	    		somme[i]+=o.getCouts()[i];
+	    	}
 	    }
 		return somme;
 	}
@@ -92,9 +95,15 @@ public class GloutonRetraitSolver{
 	 * @return true si un dépassement est constaté
 	 */
 
-	private boolean depasseBudget(List<Objet> S, int[] budgets) {
-		int[] somme = Sommecouts(S);
-	    return somme[0] > budgets[0] || somme[1] > budgets[1] || somme[2] > budgets[2];
+	private boolean depasseBudget(List<Objet> S, int[] budgets,int k) {
+		int[] somme = Sommecouts(S,k);
+		Boolean test=false;
+		for(int i=0; i<k; i++) {
+			if (somme[i]>budgets[i]) {
+				test=true;
+			}
+		}
+	    return test;
 	    //là ça renvoie vrai si toutes les conditions sont respectées
 	}
 	
@@ -110,13 +119,16 @@ public class GloutonRetraitSolver{
 	 */
 
 
-	public List<Objet> solve(List<Objet> objets, int[] budgets) {
-		List<Objet> S = new ArrayList<>(objets);//c'est pas optimal parce que je le recalcule à chaque fois donc j'aimerai bien le calculer que dans la methode tri une seule fois
+	public SacADos solve(SacADos sac) {
+		int k=sac.getDimension();
+		int[] budgets=sac.getBudgets();
+
+		List<Objet> S = new ArrayList<>(sac.getObjets());//c'est pas optimal parce que je le recalcule à chaque fois donc j'aimerai bien le calculer que dans la methode tri une seule fois
 	    GloutonRetraitComparator compRetrait = new GloutonRetraitComparator(budgets, S);//on transmet S au comparateur pour qu'il puisse calculer L et fmv
-	    triRetrait(S, compRetrait);
-	      
+	    //triRetrait(S, compRetrait);
+	    Collections.sort(S, compRetrait);
         List<Objet> L1 = new ArrayList<>();
-        while (depasseBudget(S, budgets) && !S.isEmpty()) {
+        while (depasseBudget(S, budgets, k) && !S.isEmpty()) {
         	Objet o = S.get(0);// l'objet le moins intéressant (déjà trié)
 	        L1.add(o); // on stocke l'objet retiré
 	        S.remove(0); // on le retire de S
@@ -127,17 +139,25 @@ public class GloutonRetraitSolver{
 	           L1.remove(L1.size() - 1);
 	    }
 	    
-	    int[] nvsomme= Sommecouts(S);
-	    int[] nvbudgets= new int[3];
-	    for(int i=0;i<3;i++) {
+	    int[] nvsomme= Sommecouts(S, k);
+	    int[] nvbudgets= new int[k];
+	    for(int i=0;i<k;i++) {
 	    	nvbudgets[i]=budgets[i]-nvsomme[i];
 	    }
 	    
-	    
-	    List<Objet> L2 = ajoutSolver.solve(L1, nvbudgets); // fais la methode d'ajout une fois que c'est trié
-	    List<Objet> resultat =new ArrayList<>(L2);
+	    SacADos sacL1 = new SacADos(k, nvbudgets, L1);
+        SacADos L2 = ajoutSolver.solve(sacL1);
+
+	    int[] sommefinal=Sommecouts(L2.getObjets(), k);
+	    int[] budgetfinal= new int[k];
+	    for(int i=0; i<k; i++) {
+	    	budgetfinal[i]=nvbudgets[i]-sommefinal[i];
+	    }
+	  //  List<Objet> L2 = ajoutSolver.solve(L1, nvbudgets); // fais la methode d'ajout une fois que c'est trié
+	    List<Objet> resultat =new ArrayList<>(L2.getObjets());
 	    resultat.addAll(S);
-	    return resultat;
+	    SacADos sacfinal= new SacADos(k,budgetfinal, resultat);
+	    return sacfinal;
 	       
 	}
 
