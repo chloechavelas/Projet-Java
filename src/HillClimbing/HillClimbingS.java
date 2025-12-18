@@ -13,14 +13,31 @@ public class HillClimbingS {
 	//ajouter constructeur
 	
 	/**
-	 * 
-	 * @param S
+	 * Permet d'obtenir une liste qui contient les objets de O qui ne sont pas dans S
 	 * @param O
-	 * @return
+	 * @param S
+	 * @return une liste d'objet : O\S
 	 */
-	
-	// à modifier et ajuster
 	public List<Objet> Difference(List<Objet> O, List<Objet> S){
+		
+		if (O == null) {
+		    throw new IllegalArgumentException("Erreur : La liste O ne doit pas être null.");
+		}
+		if (S == null) {
+		    throw new IllegalArgumentException("Erreur : La liste S ne doit pas être null.");
+		}
+		
+		for (Objet o : O) {
+		    if (o == null) {
+		        throw new IllegalArgumentException("Erreur : La liste O ne doit pas contenir null.");
+		    }
+		}
+		for (Objet s : S) {
+		    if (s == null) {
+		        throw new IllegalArgumentException("Erreur : La liste S ne doit pas contenir null.");
+		    }
+		}
+
 		
 		List<Objet> sol = new ArrayList<>();
 
@@ -56,6 +73,41 @@ public class HillClimbingS {
 	 */
 	//voir si on considère pas plutôt O et S comme des sac à dos et donc pas besoin de mettre budgets en argument
 	public List<Voisin> CreationListeVoisins(List<Objet> S, List<Objet> A, int nbVoisins, int [] budgets) {
+		
+		// Validation des arguments
+	    if (S == null) {
+	        throw new IllegalArgumentException("Erreur : La liste S ne doit pas être null.");
+	    }
+	    if (A == null) {
+	        throw new IllegalArgumentException("Erreur : La liste A ne doit pas être null.");
+	    }
+	    if (budgets == null) {
+	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être null.");
+	    }
+	    if (nbVoisins < -1) {
+	        throw new IllegalArgumentException("Erreur : nbVoisins doit être > 0, égal à 0, ou égal à -1 (tous les voisins).");
+	    }
+
+	    for (Objet o : S) {
+	        if (o == null) {
+	            throw new IllegalArgumentException("Erreur : La liste S ne doit pas contenir null.");
+	        }
+	    }
+	    for (Objet o : A) {
+	        if (o == null) {
+	            throw new IllegalArgumentException("Erreur : La liste A ne doit pas contenir null.");
+	        }
+	    }
+
+	    // Cas où S est vide : aucun voisin possible (pas d'élément à remplacer)
+	    if (S.isEmpty()) {
+	        return new ArrayList<>();
+	    }
+
+		
+		
+		
+		
 		// création listeVoisin vide
 		
 		List<Voisin> listeVoisin = new ArrayList<>();
@@ -134,7 +186,7 @@ public class HillClimbingS {
 	
 	
 	/**
-	 * 
+	 * Renvoie la solution optimale parmi tous les voisins de la liste d'objet S passé en argument
 	 * @param S
 	 * @param O
 	 * @param budgets
@@ -142,7 +194,53 @@ public class HillClimbingS {
 	 */
 	
 	public SacADos solve(List<Objet> S, List<Objet> O, int[] budgets){
+		
+		// Validation des arguments
+	    if (S == null) {
+	        throw new IllegalArgumentException("Erreur : La solution initiale S ne doit pas être null.");
+	    }
+	    if (O == null) {
+	        throw new IllegalArgumentException("Erreur : La liste totale O ne doit pas être null.");
+	    }
+	    if (budgets == null) {
+	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être null.");
+	    }
+	    // voir si laisser
+	    if (budgets.length == 0) {
+	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être vide.");
+	    }
+	    for (int b : budgets) {
+	        if (b < 0) {
+	            throw new IllegalArgumentException("Erreur : Un budget ne peut pas être négatif.");
+	        }
+	    }
 
+	    // On empêche les null dans les listes
+	    for (Objet o : S) {
+	        if (o == null) {
+	            throw new IllegalArgumentException("Erreur : La liste S ne doit pas contenir null.");
+	        }
+	    }
+	    for (Objet o : O) {
+	        if (o == null) {
+	            throw new IllegalArgumentException("Erreur : La liste O ne doit pas contenir null.");
+	        }
+	    }
+
+	    // On vérifie que S est inclus dans O 
+	    for (Objet sObj : S) {
+	        boolean present = false;
+	        for (Objet oObj : O) {
+	            if (sObj.getId() == oObj.getId()) {
+	                present = true;
+	                break;
+	            }
+	        }
+	        if (!present) {
+	            throw new IllegalArgumentException("Erreur : S contient un objet (id=" + sObj.getId() + ") qui n'est pas dans O.");
+	        }
+	    }
+		
 		List<Objet> solution = new ArrayList<>(S);
 		
 		int nbIterationMax = 10; //voir si modif
@@ -206,7 +304,7 @@ public class HillClimbingS {
 	
 	
 	/**
-	 * 
+	 * Renvoie la solution optimale parmi un nombre fixé voisins (généré aléatoirement) de la liste d'objet S passé en argument
 	 * @param S
 	 * @param O
 	 * @param budgets
@@ -214,6 +312,54 @@ public class HillClimbingS {
 	 */
 	public SacADos solveAlea(List<Objet> S, List<Objet> O, int[] budgets){
 
+		// Validation des arguments
+	    if (S == null) {
+	        throw new IllegalArgumentException("Erreur : La solution initiale S ne doit pas être null.");
+	    }
+	    if (O == null) {
+	        throw new IllegalArgumentException("Erreur : La liste totale O ne doit pas être null.");
+	    }
+	    if (budgets == null) {
+	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être null.");
+	    }
+	    // voir si laisser
+	    if (budgets.length == 0) {
+	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être vide.");
+	    }
+	    for (int b : budgets) {
+	        if (b < 0) {
+	            throw new IllegalArgumentException("Erreur : Un budget ne peut pas être négatif.");
+	        }
+	    }
+
+	    // On empêche les null dans les listes
+	    for (Objet o : S) {
+	        if (o == null) {
+	            throw new IllegalArgumentException("Erreur : La liste S ne doit pas contenir null.");
+	        }
+	    }
+	    for (Objet o : O) {
+	        if (o == null) {
+	            throw new IllegalArgumentException("Erreur : La liste O ne doit pas contenir null.");
+	        }
+	    }
+
+	    // On vérifie que S est inclus dans O 
+	    for (Objet sObj : S) {
+	        boolean present = false;
+	        for (Objet oObj : O) {
+	            if (sObj.getId() == oObj.getId()) {
+	                present = true;
+	                break;
+	            }
+	        }
+	        if (!present) {
+	            throw new IllegalArgumentException("Erreur : S contient un objet (id=" + sObj.getId() + ") qui n'est pas dans O.");
+	        }
+	    }
+		
+		
+		
 		List<Objet> solution = new ArrayList<>(S);
 		
 		int nbIterationMax = 10; //voir si modif

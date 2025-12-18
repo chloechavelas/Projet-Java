@@ -30,7 +30,26 @@ public class EquipeMunicipale {
      * @param listeExperts liste d'experts consultables
      */
     public EquipeMunicipale(Evaluateur evaluateur1, Evaluateur evaluateur2, Evaluateur evaluateur3, Elu elu, Expert listeExperts[]) {
-        this.evaluateur1 = evaluateur1;
+        
+    	if (evaluateur1 == null || evaluateur2 == null || evaluateur3 == null) {
+            throw new IllegalArgumentException("Erreur : Les trois évaluateurs doivent être non null.");
+        }
+
+        if (elu == null) {
+            throw new IllegalArgumentException("Erreur : L'élu doit être non null.");
+        }
+
+        if (listeExperts == null) {
+            throw new IllegalArgumentException("Erreur : La liste d'experts ne doit pas être null.");
+        }
+
+        for (Expert e : listeExperts) {
+            if (e == null) {
+                throw new IllegalArgumentException("Erreur : La liste d'experts ne doit pas contenir null.");
+            }
+        }
+    	
+    	this.evaluateur1 = evaluateur1;
         this.evaluateur2 = evaluateur2;
         this.evaluateur3 = evaluateur3;
         this.elu = elu;

@@ -25,7 +25,28 @@ public class Projet {
      */
 	
 	public Projet(String titre, String description,  Secteur secteur, int benefice, int coutSocial, int coutEco, int coutEnvironnement){
+		
+		if (titre == null || titre.isBlank()) {
+	        throw new IllegalArgumentException("Erreur : Le titre du projet ne doit pas être nul ou vide.");
+	    }
 
+	    if (description == null || description.isBlank()) {
+	        throw new IllegalArgumentException("Erreur : La description du projet ne doit pas être nulle ou vide.");
+	    }
+
+	    if (secteur == null) {
+	        throw new IllegalArgumentException("Erreur : Le secteur du projet ne doit pas être null.");
+	    }
+
+	    if (benefice < 0) {
+	        throw new IllegalArgumentException("Erreur : Le bénéfice ne doit pas être négatif.");
+	    }
+
+	    if (coutSocial < 0 || coutEco < 0 || coutEnvironnement < 0) {
+	        throw new IllegalArgumentException("Erreur : Les coûts ne doivent pas être négatifs.");
+	    }
+
+		
 		this.titre = titre;
 		this.description = description;
 		this.secteur = secteur;

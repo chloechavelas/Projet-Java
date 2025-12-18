@@ -26,6 +26,18 @@ public abstract class Personne {
      * @param age âge de la personne
      */
 	public Personne(String nom, String prenom, int age){
+		
+		if (nom == null || nom.isBlank()) {
+	        throw new IllegalArgumentException("Erreur : le nom ne peut être une chaîne vide ou nul.");
+	    }
+
+	    if (prenom == null || prenom.isBlank()) {
+	        throw new IllegalArgumentException("Erreur : le prénom ne peut être une chaîne vide ou nul.");
+	    }
+
+	    if (age < 0) {
+	        throw new IllegalArgumentException("Erreur : l'âge ne peut être négatif.");
+	    }
 
 		this.nom = nom;
 		this.prenom = prenom;

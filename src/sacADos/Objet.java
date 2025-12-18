@@ -14,6 +14,8 @@ public class Objet {
 	private int id; // identifiant
 	private static int count = 0;
 	
+	//faire erreur pour que nb cout = taille budget
+	
 	public Objet() {}
 	
 	/** Constructeur

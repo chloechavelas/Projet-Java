@@ -16,8 +16,24 @@ public class Expert extends Personne{
 	public Expert(String nom, String prenom, int age, Secteur[] listeSecteur){
 
 		super(nom, prenom, age);
-		this.listeSecteur = listeSecteur;
+		
+		
+		if (listeSecteur == null || listeSecteur.length == 0) {
+	        throw new IllegalArgumentException(
+	            "Erreur : un expert doit nécessairement avoir au moins un secteur de compétence associé."
+	        );
+	    }
 
+	    for (Secteur s : listeSecteur) {
+	        if (s == null) {
+	            throw new IllegalArgumentException(
+	                "Erreur : la liste de secteurs ne doit pas contenir de valeur null."
+	            );
+	        }
+	    }
+		
+		
+		this.listeSecteur = listeSecteur;
 
 	}
 	
