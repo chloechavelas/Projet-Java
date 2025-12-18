@@ -10,7 +10,7 @@ import java.util.List;
 public class Objet {
 
 	private int utilite;
-	private int[] couts = new int[3];// a enlever 
+	private int[] couts;// a enlever 
 	private int id; // identifiant
 	private static int count = 0;
 	
@@ -35,11 +35,28 @@ public class Objet {
 	// petite fonction utilitaire pour afficher un objet sac à dos
 	public void afficherObjet() {
 	    int[] c = this.getCouts();
-	    System.out.println(
-	        "Objet id=" + this.getId() +
-	        ", utilité=" + this.getUtilite() +
-	        ", coûts [eco, env, soc] = [" + c[0] + ", " + c[1] + ", " + c[2] + "]"
-	    );
+	    if(c.length==3) {
+	    	System.out.println(
+	    			"Objet id=" + this.getId() +
+	    			", utilité=" + this.getUtilite() +
+	    			", coûts [eco, env, soc] = [" + c[0] + ", " + c[1] + ", " + c[2] + "]"
+	    			);
+	    }
+	    if(c.length==5) {
+	    	System.out.println(
+	    			"Objet id=" + this.getId() +
+	    			", utilité=" + this.getUtilite() +
+	    			", coûts [Sport, Sante, Education, Culture, AttractiviteEco] = [" + c[0] + ", " + c[1] + ", " + c[2] + ", " + c[3] + ", " + c[4] + "]"
+	    	);
+	    }
+	    else {
+	    	System.out.println("Objet id=" + this.getId() + ", utilité=" + this.getUtilite() + ", coûts = [");
+	    	for(int i=0; i<c.length; i++) {
+	    		System.out.println(c[i]+", ");
+	    	}
+	    	System.out.println("]");
+	    
+	    }
 	}
 
 	/** getter pour l'attribut utilite
