@@ -44,5 +44,38 @@ public class Projet {
 	           " \n * Coûts Social/Eco/Env : " +
 	           coutSocial + "/" + coutEco + "/" + coutEnvironnement ;
 	} 
+	
+	
+	/** getter pour l'attribut bénéfice
+	 * @return benefice
+	 *
+	 * */
+	public int getBenefice() {
+ 		 return benefice;
+	}
+	
+	/** getter pour l'attribut coutEco
+	 * @return coutEco
+	 *
+	 * */
+	public int getCoutEco() {
+ 		 return coutEco;
+	}
+	
+	/** getter pour l'attribut coutEnvironnement
+	 * @return coutEnvironnement
+	 *
+	 * */
+	public int getCoutEnvironnement() {
+ 		 return coutEnvironnement;
+	}
+	
+	/** getter pour l'attribut coutSocial
+	 * @return coutSocial
+	 *
+	 * */
+	public int getCoutSocial() {
+ 		 return coutSocial;
+	}
 
 }

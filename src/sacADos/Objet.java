@@ -1,4 +1,5 @@
 package sacADos;
+import java.util.List;
 
 /**
 * @author Lydia
@@ -63,6 +64,34 @@ public class Objet {
 	 * */
 	 public int getId() {
   		return id;
+	 }
+	 
+	 //méthode à ajouter dans git
+	 // voir si déplacer dans sac plutôt
+	 // à tester
+	 /**
+	  * Indique si un ensemble d'objet respecte un budget donné
+	  * @param objets
+	  * @param B : bugets à ne pas dépasser
+	  * @param C : indice du coût lié au budget
+	  * @return true si la liste d'objet respecte le budget donné et false sinon
+	  */
+	 public static boolean respectBudget(List<Objet> objets, int B, int C) {
+		 
+		 int sommeCout = 0;
+		 for (Objet o : objets) {
+		      
+			 int coutO = o.getCouts()[C];
+			 sommeCout += coutO;
+			 
+		    }
+		 
+		 if (sommeCout <= B) {
+			 return true;
+		 }
+		 
+		 return false;
+		 
 	 }
 
 

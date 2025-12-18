@@ -14,8 +14,8 @@ public class VersSacADos {
 	//méthode qui prend en argument un projet et qui crée l'objet correspondant
 	public Objet ProjetVersObjet(Projet P){
 			
-		int utiliteP = P.benefice ; // voir si mettre autre chose pour utilité
-		int[] coutsP = {P.coutEco, P.coutEnvironnement, P.coutSocial}; // voir si modifier ordre coût
+		int utiliteP = P.getBenefice() ; // voir si mettre autre chose pour utilité
+		int[] coutsP = {P.getCoutEco(), P.getCoutEnvironnement(), P.getCoutSocial()}; // voir si modifier ordre coût
 			
 		Objet O = new Objet(utiliteP,coutsP); // voir si ajouter id
 			
