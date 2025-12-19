@@ -27,7 +27,7 @@ public class Elu extends Personne {
      * @param p projet auquel on attribue un bénéfice
      */
     public void attribuerBenefice(Projet p) {
-        // Bénéfice simple et réaliste
+        
         int benefice = 10 + rand.nextInt(91); // entre 10 et 100
         p.setBenefice(benefice);
     }

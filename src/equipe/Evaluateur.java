@@ -38,7 +38,7 @@ public class Evaluateur extends Personne {
      * @param p projet à évaluer
      */
     public void evaluerProjet(Projet p) {
-        int cout = 1 + rand.nextInt(50); // coût simple et réaliste
+        int cout = 1 + rand.nextInt(50);
 
         switch (specialisation) {
             case ECONOMIQUE:
