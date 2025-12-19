@@ -130,7 +130,7 @@ public class EquipeMunicipale {
         	new Expert("Pinabel", "Tom", 40, new Secteur[] { Secteur.Sport, Secteur.Sante, Secteur.Education }),
             new Expert("Hallioua", "Tana", 42, new Secteur[] { Secteur.Education, Secteur.Culture }),
             new Expert("Sellam", "Hanna", 50, new Secteur[] { Secteur.AttractiviteEco, Secteur.Sante }),
-            new Expert("Levy", "Gabriel", 57, new Secteur[] { Secteur.Sport }),
+            new Expert("Levy", "Gabriel", 57, new Secteur[] { Secteur.Sport}),
             new Expert("Andreopoulou", "Zoï", 49, new Secteur[] { Secteur.Culture, Secteur.AttractiviteEco })
             };
     }
