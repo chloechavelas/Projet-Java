@@ -18,11 +18,13 @@ import sacADos.SacADos;
 
 public class TestHillClimbingS {
 	
+	// Test Difference
 	
 	/**
      * Cas 1 : O contient {o1, o2, o3}, S contient {o1, o3}
      * → Difference(O, S) doit renvoyer {o2}.
      */
+    
     @Test
     public void testDifference_CasNormal() {
         // Création des objets
@@ -81,6 +83,7 @@ public class TestHillClimbingS {
      * Cas 3 : O est vide
      * → Difference(O, S) doit renvoyer une liste vide.
      */
+    
     @Test
     public void testDifference_OVide() {
         List<Objet> O = new ArrayList<>(); // vide
@@ -101,6 +104,8 @@ public class TestHillClimbingS {
      * → Ils ne doivent pas influencer le résultat : on renvoie quand même tous les éléments de O
      *     qui ne sont pas dans S (ici tous, car aucun id en commun).
      */
+    
+    
     @Test
     public void testDifference_ObjetsDeSNonDansO() {
         Objet o1 = new Objet(10, new int[]{1, 2, 3});
@@ -126,11 +131,13 @@ public class TestHillClimbingS {
         assertTrue(resultat.contains(o2), "La liste résultat doit contenir o2.");
     }
     
+    // test CreationListeVoisins
     
     /**
      * Cas 1 : nbVoisins > 0, on vérifie qu'on génère bien au plus nbVoisins voisins
      * et qu'ils correspondent à ce que fait la double boucle (i,j).
      */
+    
     @Test
     public void testCreationListeVoisins_LimiteNombreVoisins() {
         // Objets de la solution S
@@ -180,6 +187,7 @@ public class TestHillClimbingS {
      * Pour S = {s1, s2} et A = {a1, a2}, et budgets grands, on doit obtenir 4 voisins :
      * [a1, s2], [a2, s2], [s1, a1], [s1, a2]
      */
+    
     @Test
     public void testCreationListeVoisins_TousLesVoisins() {
         Objet s1 = new Objet(10, new int[]{1, 1, 1});
@@ -231,6 +239,7 @@ public class TestHillClimbingS {
     /**
      * Cas 3 : nbVoisins = 0 → on ne génère aucun voisin.
      */
+    
     @Test
     public void testCreationListeVoisins_NbVoisinsZero() {
         Objet s1 = new Objet(10, new int[]{1, 1, 1});
@@ -258,6 +267,7 @@ public class TestHillClimbingS {
      * Cas 4 : aucun voisin recevable à cause des budgets trop faibles.
      * Tous les voisins générés violent les contraintes → liste vide.
      */
+    
     @Test
     public void testCreationListeVoisins_AucunVoisinRecevable() {
         Objet s1 = new Objet(10, new int[]{5, 5, 5});
@@ -285,7 +295,7 @@ public class TestHillClimbingS {
                 "Aucun voisin ne devrait être recevable avec des budgets si faibles.");
     }
     
-    
+    // test solve
     
     /**
      * Cas 1 :
@@ -296,6 +306,7 @@ public class TestHillClimbingS {
      * On s'attend à ce que solve remplace oFaible par oFort
      * et renvoie un sac contenant uniquement oFort.
      */
+    
     @Test
     public void testSolve_AmelioreSolutionQuandPossible() {
 
@@ -338,6 +349,7 @@ public class TestHillClimbingS {
      * La solution initiale est déjà meilleure que tous ses voisins.
      * On s'attend à ce que solve garde la même solution.
      */
+    
     @Test
     public void testSolve_GardeSolutionSiDejaOptimaleLocalement() {
 
@@ -375,6 +387,7 @@ public class TestHillClimbingS {
      * On met un objet très couteux dans O, mais avec un budget trop faible
      * pour l'accepter : il ne doit jamais apparaître dans la solution finale.
      */
+    
     @Test
     public void testSolve_RespecteLesBudgets() {
 
@@ -406,6 +419,7 @@ public class TestHillClimbingS {
                 "La solution ne doit pas contenir l'objet qui viole les budgets.");
     }
     
+    // Test solveAlea
     
     /**
     * Cas 1 :
@@ -418,6 +432,7 @@ public class TestHillClimbingS {
     *
     * On s'attend à ce que solveAlea renvoie un sac contenant oFort.
     */
+   
    @Test
    public void testSolveAlea_AmelioreSolutionQuandPossible() {
 
@@ -498,6 +513,7 @@ public class TestHillClimbingS {
     * On vérifie que solveAlea respecte les budgets :
     * un objet trop coûteux ne doit jamais apparaître dans la solution finale.
     */
+   
    @Test
    public void testSolveAlea_RespecteLesBudgets() {
 
@@ -528,6 +544,7 @@ public class TestHillClimbingS {
        assertFalse(objetsSolution.contains(oTropCher),
                "La solution ne doit pas contenir l'objet trop coûteux.");
    }
+
 
 
 }
