@@ -60,6 +60,9 @@ public class EquipeMunicipale {
     
     private ArrayList<Projet> projets = new ArrayList<>();
     
+    /**
+     * Permet de générer un projet
+     */
     public void genererProjets() {
         projets.clear();
         
@@ -83,7 +86,10 @@ public class EquipeMunicipale {
         }
 
     }
-        
+    
+    /**
+     * Initialise une équipe avec des valeurs prises arbitrairement
+     */
     private void initialiserParDefaut() {
     	evaluateur1 = new Evaluateur("Makhloufi", "Lydia", 35, Evaluateur.Specialisation.ECONOMIQUE);
         evaluateur2 = new Evaluateur("Miled", "Zinou", 36, Evaluateur.Specialisation.SOCIAL);
@@ -100,7 +106,10 @@ public class EquipeMunicipale {
             new Expert("Andreopoulou", "Zoï", 49, new Secteur[] { Secteur.Culture, Secteur.AttractiviteEco })
             };
     }
-
+    
+    /**
+     * Génère des projets par secteurs
+     */
     public void genererProjetsparSecteurs() {
         projets.clear();
         
@@ -120,6 +129,9 @@ public class EquipeMunicipale {
         }
     }
     
+    /**
+     * 
+     */
     private void initialiserParDefautSecteurs() {
     	evaluateur1 = new Evaluateur("Makhloufi", "Lydia", 35, Evaluateur.Specialisation.ECONOMIQUE);
      

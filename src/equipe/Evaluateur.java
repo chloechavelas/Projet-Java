@@ -34,7 +34,6 @@ public class Evaluateur extends Personne {
 
     /**
      * Évalue un projet en attribuant un coût selon la spécialisation.
-     *
      * @param p projet à évaluer
      */
     public void evaluerProjet(Projet p) {

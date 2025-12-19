@@ -99,10 +99,15 @@ public class Projet {
  		 return coutSocial;
 	}
 	
+	/** getter pour l'attribut Secteur
+	 * @return secteur
+	 *
+	 * */
 	public Secteur getSecteur() {
 	    return secteur;
 	}
 	
+	// Setter pour chaque attribut 
 	public void setBenefice(int benefice) {
 	    this.benefice = benefice;
 	}
