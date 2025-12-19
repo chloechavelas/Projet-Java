@@ -98,5 +98,25 @@ public class Projet {
 	public int getCoutSocial() {
  		 return coutSocial;
 	}
+	
+	public Secteur getSecteur() {
+	    return secteur;
+	}
+	
+	public void setBenefice(int benefice) {
+	    this.benefice = benefice;
+	}
+
+	public void setCoutEco(int coutEco) {
+	    this.coutEco = coutEco;
+	}
+
+	public void setCoutSocial(int coutSocial) {
+	    this.coutSocial = coutSocial;
+	}
+
+	public void setCoutEnvironnement(int coutEnvironnement) {
+	    this.coutEnvironnement = coutEnvironnement;
+	}
 
 }

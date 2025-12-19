@@ -148,15 +148,11 @@ public class GloutonRetraitSolver{
 	    SacADos sacL1 = new SacADos(k, nvbudgets, L1);
         SacADos L2 = ajoutSolver.solve(sacL1);
 
-	    int[] sommefinal=Sommecouts(L2.getObjets(), k);
-	    int[] budgetfinal= new int[k];
-	    for(int i=0; i<k; i++) {
-	    	budgetfinal[i]=nvbudgets[i]-sommefinal[i];
-	    }
+	    
 	  //  List<Objet> L2 = ajoutSolver.solve(L1, nvbudgets); // fais la methode d'ajout une fois que c'est trié
 	    List<Objet> resultat =new ArrayList<>(L2.getObjets());
 	    resultat.addAll(S);
-	    SacADos sacfinal= new SacADos(k,budgetfinal, resultat);
+	    SacADos sacfinal= new SacADos(k,budgets, resultat);
 	    return sacfinal;
 	       
 	}

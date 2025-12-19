@@ -42,13 +42,63 @@ public class VersSacADos {
 				
 		}
 			
-		int dimension = listeProjetO.size();
+		int dimension = budgets.length;
 			
 		SacADos S = new SacADos(dimension,budgets,listeProjetO);
 			
 		return S;
 			
 	}
+	
+	
+	/**
+	* Transforme un projet en objet du sac à dos.
+	* Chaque projet consomme uniquement le budget de son secteur.
+	*
+	* @param P          projet métier
+	* @param nbSecteurs nombre de secteurs (nombre de contraintes)
+	* @return           objet du sac à dos
+	*/
+	public Objet ProjetVersObjetSecteur(Projet P, int nbSecteurs) {
+	   // Utilité = bénéfice du projet
+	   int utilite = P.getBenefice();
+	   // Tableau des coûts : un par secteur
+	   int[] couts = new int[nbSecteurs];
+	   // Indice du secteur pour pouvoir accéder au coût économique correspondant
+	   // (le secteur est représenté par une énumération)
+	   int indiceSecteur = P.getSecteur().ordinal();
+	   // Le projet consomme uniquement le budget de son secteur
+	   couts[indiceSecteur] = P.getCoutEco();
+	   return new Objet(utilite, couts);
+	}
+	
+	/**
+	* Construit le sac à dos multi-contraintes à partir
+	* d'une liste de projets et des budgets sectoriels.
+	*
+	* @param projets liste des projets municipaux
+	* @param budgets budgets par secteur
+	* @return        sac à dos prêt à être résolu
+	*/
+	public SacADos ProjetVersSacADosSecteur(ArrayList<Projet> projets, int[] budgets) {
+		
+	   // Liste des objets du sac à dos correspondant aux projets
+	   ArrayList<Objet> listeObjets = new ArrayList<>();
+	   
+	   // Nombre de contraintes = nombre de secteurs
+	   int nbSecteurs = budgets.length;
+	   
+	   // Transformation de chaque projet en objet du sac à dos
+	   for (Projet P : projets) {
+	       listeObjets.add(ProjetVersObjetSecteur(P, nbSecteurs));
+	   }
+	   
+	   // Dimension du sac à dos = nombre d'objets (donc nombre de projets)
+	   int dimension = budgets.length;
+	   return new SacADos(dimension, budgets, listeObjets);
+	}
+
+	
 		
 	public SacADos FichierVersSacADos(String fichier) throws FileNotFoundException {
 		Scanner s=new Scanner(new File(fichier));

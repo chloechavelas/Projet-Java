@@ -89,9 +89,7 @@ public SacADos solve(SacADos sac) {
 	        }
 	    }
 	    
-	    for(int i=0;i<k;i++) {
-	    	budgets[i]-=somme[i];
-	    }
+	    
 	    SacADos sacAjout=new SacADos(k,budgets,solution);
 	    return sacAjout;
 	}

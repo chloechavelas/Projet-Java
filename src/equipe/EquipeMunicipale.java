@@ -1,4 +1,6 @@
 package equipe;
+import java.util.ArrayList;
+
 
 /**
  * Classe représentant une équipe municipale composée :
@@ -55,4 +57,85 @@ public class EquipeMunicipale {
         this.elu = elu;
         this.listeExperts = listeExperts;
     }
+    
+    private ArrayList<Projet> projets = new ArrayList<>();
+    
+    public void genererProjets() {
+        projets.clear();
+        
+        if (listeExperts == null || listeExperts.length == 0
+                || elu == null || evaluateur1 == null || evaluateur2 == null || evaluateur3 == null) {
+            initialiserParDefaut();
+        }
+        
+
+        for (Expert e : listeExperts) {
+            ArrayList<Projet> projetsExpert = e.proposerProjets();
+
+            for (Projet p : projetsExpert) {
+                evaluateur1.evaluerProjet(p);
+                evaluateur2.evaluerProjet(p);
+                evaluateur3.evaluerProjet(p);
+
+                elu.attribuerBenefice(p);
+                projets.add(p);
+            }
+        }
+
+    }
+        
+    private void initialiserParDefaut() {
+    	evaluateur1 = new Evaluateur("EvalEco", "A", 35, Evaluateur.Specialisation.ECONOMIQUE);
+        evaluateur2 = new Evaluateur("EvalSoc", "B", 36, Evaluateur.Specialisation.SOCIAL);
+        evaluateur3 = new Evaluateur("EvalEnv", "C", 37, Evaluateur.Specialisation.ENVIRONNEMENTAL);
+
+        elu = new Elu("Elu", "D", 45);
+
+        listeExperts = new Expert[] {
+        new Expert("Expert1", "E", 40, new Secteur[] { Secteur.Sport, Secteur.Sante }),
+        new Expert("Expert2", "F", 42, new Secteur[] { Secteur.Education, Secteur.Culture }),
+        new Expert("Expert3", "G", 50, new Secteur[] { Secteur.AttractiviteEco })
+        };
+    }
+
+    public void genererProjetsparSecteurs() {
+        projets.clear();
+        
+        if (listeExperts == null || listeExperts.length == 0 || elu == null || evaluateur1 == null ) {
+            initialiserParDefautSecteurs();
+        }
+        
+
+        for (Expert e : listeExperts) {
+            ArrayList<Projet> projetsExpert = e.proposerProjets();
+
+            for (Projet p : projetsExpert) {
+                evaluateur1.evaluerProjet(p);
+                elu.attribuerBenefice(p);
+                projets.add(p);
+            }
+        }
+    }
+    
+    private void initialiserParDefautSecteurs() {
+    	evaluateur1 = new Evaluateur("EvalEco", "A", 35, Evaluateur.Specialisation.ECONOMIQUE);
+     
+
+        elu = new Elu("Elu", "D", 45);
+
+        listeExperts = new Expert[] {
+        new Expert("Expert1", "E", 40, new Secteur[] { Secteur.Sport, Secteur.Sante }),
+        new Expert("Expert2", "F", 42, new Secteur[] { Secteur.Education, Secteur.Culture }),
+        new Expert("Expert3", "G", 50, new Secteur[] { Secteur.AttractiviteEco })
+        };
+    }
+    
+    /**
+     * Permet au Main de récupérer les projets générés.
+     */
+    public ArrayList<Projet> getProjets() {
+        return projets;
+    }
+
+   
 }

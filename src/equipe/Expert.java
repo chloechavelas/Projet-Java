@@ -1,10 +1,13 @@
 package equipe;
+import java.util.Random;
+import java.util.ArrayList;
+
 
 public class Expert extends Personne{
 	
     /** Liste des secteurs dans lesquels l'expert est compétent. */
 	private Secteur[] listeSecteur; 
-	
+	private Random rand = new Random();
 	 /**
      * Constructeur permettant de créer un expert.
      *
@@ -36,6 +39,32 @@ public class Expert extends Personne{
 		this.listeSecteur = listeSecteur;
 
 	}
+	
+	/**
+	 * Propose plusieurs projets dans les secteurs de compétence de l'expert.
+	 * Le nombre de projets proposés est aléatoire.
+	 *
+	 * @return liste de projets proposés par l'expert
+	 */
+	public ArrayList<Projet> proposerProjets() {
+		ArrayList<Projet> projets = new ArrayList<>();
+
+	    // Nombre aléatoire de projets proposés par l'expert (entre 1 et 3)
+	    int nbProjets = 1 + rand.nextInt(2);
+
+	    for (int i = 0; i < nbProjets; i++) {
+	        Secteur secteurChoisi = listeSecteur[rand.nextInt(listeSecteur.length)];
+
+	        String titre = "Projet " + secteurChoisi;
+	        String description = "Projet proposé par un expert dans le secteur " + secteurChoisi;
+
+	        Projet p = new Projet(titre, description, secteurChoisi, 0, 0, 0, 0);
+	        projets.add(p);
+	    }
+
+	    return projets;
+	}
+
 	
 	@Override
 	public String toString() {
