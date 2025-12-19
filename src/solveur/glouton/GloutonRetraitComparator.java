@@ -29,10 +29,13 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 	private int[] budgets;
 	private Random random = new Random();
 	private List<Objet> S; // S = liste d'objets courante, nécessaire pour calculer L et fmv
+    private final List<Integer> L;
 
+	
 	public GloutonRetraitComparator(int[] budgets, List<Objet> S) {
 		this.budgets = budgets;
         this.S=S;
+        this.L = calculerL();
 	}
 	/**
 	 * Calcule L = dimensions où le dépassement de budget est maximal.
@@ -65,7 +68,7 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 		}
 		// construire L = dimensions où le dépassement est maximum
 		List<Integer> L = new ArrayList<>();
-		for (int i = 0; i < budgets.length; i++) {
+		for (int i = 0; i <budgets.length ; i++) {
 			if (depasse[i] == maxDep) {
 				L.add(i);
 			}
@@ -87,7 +90,7 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
      * @param L dimensions critiques
      * @return valeur fmv
      */	
-	private double fmv(Objet o, List<Integer> L) {
+	private double fmv(Objet o) {
 		int[] c = o.getCouts();
 		int maxCoutDansL = 0;
 		for (int index : L) {
@@ -108,9 +111,9 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 	**/
 
 	public int compare(Objet o1, Objet o2) {
-		List<Integer> L = calculerL();
-		double f1 = fmv(o1,L);
-	    double f2 = fmv(o2,L);
+		
+		double f1 = fmv(o1);
+	    double f2 = fmv(o2);
 	    if (f1 < f2) return -1;
 	    if (f1 > f2) return 1;
 	    int env1 = o1.getCouts()[1];
@@ -121,7 +124,7 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
        int soc2 = o2.getCouts()[2];
 	    if (soc1 < soc2) return -1;
        if (soc1 > soc2) return 1;
-       return random.nextBoolean() ? -1 : 1;
+       return Integer.compare(o1.getId(), o2.getId());
 	}
 
 }

@@ -57,8 +57,8 @@ public class GloutonAjoutComparator2 implements Comparator<Objet>{
 	    	 int soc2 = o2.getCouts()[2];
 	    	 if (soc1 < soc2) return -1;
 	    	 if (soc1 > soc2) return 1;
-	    }
-	     return random.nextBoolean() ? -1 : 1;
+	     }
+	     return Integer.compare(o1.getId(), o2.getId());
 	 }
 
 

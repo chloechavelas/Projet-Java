@@ -12,11 +12,18 @@ import solveur.glouton.GloutonAjoutComparator;
 import solveur.glouton.GloutonAjoutComparator2;
 import solveur.glouton.GloutonAjoutSolver;
 import solveur.glouton.GloutonRetraitSolver;
+import HillClimbing.HillClimbingS;
 
 public class Main {
 
+	private static void clearScreen() {
+	    for (int i = 0; i < 50; i++) {
+	        System.out.println();
+	    }
+	}
+
     // Helper : évite de dupliquer le code "choix solveur + exécution"
-    private static SacADos resoudre(SacADos sac, Menu menu, Scanner sc) {
+    private static SacADos resoudre(SacADos sac, Menu menu, Scanner sc, int typeContraintes) {
 
         // 4) Choix du solveur
         int choixSolveur = -1;
@@ -42,18 +49,24 @@ public class Main {
 
         switch (choixSolveur) {
             case 1: {
+            	
                 // Glouton ajout + choix critère
                 int critere = -1;
-                boolean retourCritere = true;
+                if(typeContraintes==2) {
+            		critere=1;
+            	}
+                else {
+                	boolean retourCritere = true;
 
-                while (retourCritere) {
-                    critere = menu.critereGlouton(sc);
+                	while (retourCritere) {
+                		critere = menu.critereGlouton(sc);
 
-                    if (critere == 0) return null; // retour solveur
-                    if (critere == 1 || critere == 2) retourCritere = false;
-                    else System.out.println("Choix invalide.");
+                		if (critere == 0) return null; // retour solveur
+                		if (critere == 1 || critere == 2) retourCritere = false;
+                		else System.out.println("Choix invalide.");
+                	}
                 }
-
+              
                 int k = sac.getDimension();
 
                 if (critere == 1) {
@@ -68,13 +81,43 @@ public class Main {
             }
 
             case 2: {
-                // Glouton retrait (avec ajoutSolver interne)
+                // ===== Glouton RETRAIT =====
+                int critere = -1;
+                if(typeContraintes==2) {
+            		critere=1;
+            	}
+                else {
+                	boolean retourCritere = true;
+
+                	while (retourCritere) {
+                		critere = menu.critereGlouton(sc);
+
+                		if (critere == 0) return null; // retour solveur
+                		if (critere == 1 || critere == 2) retourCritere = false;
+                		else System.out.println("Choix invalide.");
+                	}
+                }
+                
                 int k = sac.getDimension();
-                GloutonAjoutSolver ajoutSolver = new GloutonAjoutSolver(new GloutonAjoutComparator(k));
-                GloutonRetraitSolver solverRetrait = new GloutonRetraitSolver(ajoutSolver);
+                GloutonAjoutSolver ajoutSolver;
+
+                if (critere == 1) {
+                    ajoutSolver = new GloutonAjoutSolver(
+                        new GloutonAjoutComparator(k)
+                    );
+                } else {
+                    ajoutSolver = new GloutonAjoutSolver(
+                        new GloutonAjoutComparator2(k)
+                    );
+                }
+
+                GloutonRetraitSolver solverRetrait =
+                    new GloutonRetraitSolver(ajoutSolver);
+
                 solution = solverRetrait.solve(sac);
                 break;
             }
+
 
             default:
                 return null;
@@ -85,14 +128,17 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
 
-        System.out.println("Bienvenue sur le site officiel de la mairie de Dauphine City !!\n");
+        System.out.println("BIENVENUE SUR LE SITE OFFICIEL DE LA MAIRIE DE DAUPHINE CITY");
 
         Scanner sc = new Scanner(System.in);
         Menu menu = new Menu();
         boolean quitter = false;
 
         do {
+        
             int origine = menu.menuOrigineDonnees(sc);
+            
+
 
             switch (origine) {
 
@@ -104,8 +150,9 @@ public class Main {
                     boolean retourContraintes = true;
 
                     while (retourContraintes) {
+                    	
                         typeContraintes = menu.TypesContraintes(sc);
-
+                        clearScreen();
                         if (typeContraintes == 0) break;
                         if (typeContraintes == 1 || typeContraintes == 2) retourContraintes = false;
                         else System.out.println("Choix invalide.");
@@ -117,14 +164,16 @@ public class Main {
                     SacADos sac;
 
                     if (typeContraintes == 1) {
-                        int[] budgets = {100, 80, 60};
+                        int[] budgets = {1000, 800, 600};
                         EquipeMunicipale equipe = new EquipeMunicipale();
                         equipe.genererProjets();
+                        Menu.presentationEquipeMunicipale(equipe, 1);
+
                         ArrayList<Projet> projets = equipe.getProjets();
                         sac = convertisseur.ProjetVersSacADos(projets, budgets);
                         //Affichage des projets proposés
                         System.out.println("\n** Projets proposés par l'équipe municipale **");
-
+               
                         int i = 1;
                         for (Projet p : projets) {
                             System.out.println("Projet " + i + " :");
@@ -136,11 +185,13 @@ public class Main {
                             System.out.println();
                             i++;
                         }
-                    } 
+                    }
                     else {
-                        int[] budgets = {50, 40, 60, 30, 70};
+                        int[] budgets = {500, 400, 600, 300, 700};
                         EquipeMunicipale equipe = new EquipeMunicipale();
                         equipe.genererProjetsparSecteurs();
+                        Menu.presentationEquipeMunicipale(equipe, 2);
+                        
                         ArrayList<Projet> projets = equipe.getProjets();
                         sac = convertisseur.ProjetVersSacADosSecteur(projets, budgets);
                       //Affichage des projets proposés
@@ -159,7 +210,7 @@ public class Main {
 
                     System.out.println("Notre sac a dos est prêt, notre equipe municipale a proposé :" + sac.getObjets().size()+" projets.\n");
 
-                    SacADos solution = resoudre(sac, menu, sc);
+                    SacADos solution = resoudre(sac, menu, sc, typeContraintes);
                     if (solution != null) {
                         System.out.println("\n--- Résultat ---");
                         
@@ -177,12 +228,54 @@ public class Main {
                         		}
                         	}
                         	else {
-                        		System.out.println("  Coût économique :"+couts[0] + "\n");
+                        		for(int j=0; j<5;j++) {
+                        			if(couts[j]!=0) {
+                        				System.out.println("  Coût économique :"+ couts[j] + "\n");
+                        			}
+                        		}
                         	}
 
                         	i++;
                      }
 
+                    }
+                	
+                    
+                    int choixHC = menu.choixHillClimbing(sc);
+                    clearScreen();
+                    if (choixHC == 1 || choixHC == 2) {
+                        HillClimbingS hc = new HillClimbingS();
+
+                        // S = objets de la solution gloutonne
+                        // O = tous les objets du sac initial
+                        // budgets = budgets du sac initial
+                        SacADos solutionHC;
+
+                        if (choixHC == 1) {
+                            solutionHC = hc.solve(solution.getObjets(), sac.getObjets(), sac.getBudgets());
+                        } else {
+                            solutionHC = hc.solveAlea(solution.getObjets(), sac.getObjets(), sac.getBudgets());
+                        }
+
+                        System.out.println("\n--- Résultat après Hill Climbing ---");
+
+                        int j = 1;
+                        for (Objet obj : solutionHC.getObjets()) {
+                            System.out.println("Objet " + j + " : utilité=" + obj.getUtilite());
+                            int[] couts = obj.getCouts();
+                            for (int c = 0; c < couts.length; c++) {
+                                System.out.println("  coût[" + c + "]=" + couts[c]);
+                            }
+                            System.out.println();
+                            j++;
+                        }
+                                         }
+                    
+                    int choixfinal =menu.reveniraumenuprincipal(sc);
+                    if(choixfinal==0) {
+                    	quitter=true;
+                    	clearScreen();
+                    	System.out.println("Au revoir a bientot !!");
                     }
                     break;
                 }
@@ -202,11 +295,12 @@ public class Main {
 
                     System.out.println("Sac à dos chargé. Objets = " + sac.getObjets().size());
 
-                    SacADos solution = resoudre(sac, menu, sc);
+                    SacADos solution = resoudre(sac, menu, sc, 1);
                     if (solution != null) {
                         System.out.println("\n--- Résultat ---");
                         System.out.println("Objets sélectionnés : " + solution.getObjets().size());
                     }
+                    
                     break;
                 }
 
@@ -219,7 +313,7 @@ public class Main {
                     System.out.println("Choix invalide.");
                     break;
             }
-
+            
         } while (!quitter);
 
         sc.close();

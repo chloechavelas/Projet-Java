@@ -85,17 +85,20 @@ public class EquipeMunicipale {
     }
         
     private void initialiserParDefaut() {
-    	evaluateur1 = new Evaluateur("EvalEco", "A", 35, Evaluateur.Specialisation.ECONOMIQUE);
-        evaluateur2 = new Evaluateur("EvalSoc", "B", 36, Evaluateur.Specialisation.SOCIAL);
-        evaluateur3 = new Evaluateur("EvalEnv", "C", 37, Evaluateur.Specialisation.ENVIRONNEMENTAL);
+    	evaluateur1 = new Evaluateur("Makhloufi", "Lydia", 35, Evaluateur.Specialisation.ECONOMIQUE);
+        evaluateur2 = new Evaluateur("Miled", "Zinou", 36, Evaluateur.Specialisation.SOCIAL);
+        evaluateur3 = new Evaluateur("Chavelas", "Chloé", 37, Evaluateur.Specialisation.ENVIRONNEMENTAL);
 
-        elu = new Elu("Elu", "D", 45);
+        elu = new Elu("Mlika", "Yasmine", 45);
+
 
         listeExperts = new Expert[] {
-        new Expert("Expert1", "E", 40, new Secteur[] { Secteur.Sport, Secteur.Sante }),
-        new Expert("Expert2", "F", 42, new Secteur[] { Secteur.Education, Secteur.Culture }),
-        new Expert("Expert3", "G", 50, new Secteur[] { Secteur.AttractiviteEco })
-        };
+        	new Expert("Pinabel", "Tom", 40, new Secteur[] { Secteur.Sport, Secteur.Sante }),
+            new Expert("Hallioua", "Tana", 42, new Secteur[] { Secteur.Education, Secteur.Culture }),
+            new Expert("Sellam", "Hanna", 50, new Secteur[] { Secteur.AttractiviteEco, Secteur.Sante }),
+            new Expert("Levy", "Gabriel", 57, new Secteur[] { Secteur.Sport, Secteur.Education }),
+            new Expert("Andreopoulou", "Zoï", 49, new Secteur[] { Secteur.Culture, Secteur.AttractiviteEco })
+            };
     }
 
     public void genererProjetsparSecteurs() {
@@ -118,16 +121,18 @@ public class EquipeMunicipale {
     }
     
     private void initialiserParDefautSecteurs() {
-    	evaluateur1 = new Evaluateur("EvalEco", "A", 35, Evaluateur.Specialisation.ECONOMIQUE);
+    	evaluateur1 = new Evaluateur("Makhloufi", "Lydia", 35, Evaluateur.Specialisation.ECONOMIQUE);
      
 
-        elu = new Elu("Elu", "D", 45);
+        elu = new Elu("Mlika", "Yasmine", 45);
 
         listeExperts = new Expert[] {
-        new Expert("Expert1", "E", 40, new Secteur[] { Secteur.Sport, Secteur.Sante }),
-        new Expert("Expert2", "F", 42, new Secteur[] { Secteur.Education, Secteur.Culture }),
-        new Expert("Expert3", "G", 50, new Secteur[] { Secteur.AttractiviteEco })
-        };
+        	new Expert("Pinabel", "Tom", 40, new Secteur[] { Secteur.Sport, Secteur.Sante }),
+            new Expert("Hallioua", "Tana", 42, new Secteur[] { Secteur.Education, Secteur.Culture }),
+            new Expert("Sellam", "Hanna", 50, new Secteur[] { Secteur.AttractiviteEco, Secteur.Sante }),
+            new Expert("Levy", "Gabriel", 57, new Secteur[] { Secteur.Sport, Secteur.Education }),
+            new Expert("Andreopoulou", "Zoï", 49, new Secteur[] { Secteur.Culture, Secteur.AttractiviteEco })
+            };
     }
     
     /**
@@ -136,6 +141,27 @@ public class EquipeMunicipale {
     public ArrayList<Projet> getProjets() {
         return projets;
     }
+    
+    public Elu getElu() {
+        return elu;
+    }
+
+    public Evaluateur getEvaluateur1() {
+        return evaluateur1;
+    }
+
+    public Evaluateur getEvaluateur2() {
+        return evaluateur2;
+    }
+
+    public Evaluateur getEvaluateur3() {
+        return evaluateur3;
+    }
+
+    public Expert[] getListeExperts() {
+        return listeExperts;
+    }
+
 
    
 }
