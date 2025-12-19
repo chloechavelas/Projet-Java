@@ -159,7 +159,7 @@ public class Main {
                     SacADos sac;
 
                     if (typeContraintes == 1) {// si on a un budget de dimension 3
-                        int[] budgets = {1000, 800, 600};
+                        int[] budgets = {100, 80, 60};
                         EquipeMunicipale equipe = new EquipeMunicipale();
                         equipe.genererProjets();
                         Menu.presentationEquipeMunicipale(equipe, 1);
@@ -168,7 +168,7 @@ public class Main {
                         sac = convertisseur.ProjetVersSacADos(projets, budgets);
                         //Affichage des projets proposés
                         System.out.println("\n** Projets proposés par l'équipe municipale **");
-               
+              
                         int i = 1;
                         for (Projet p : projets) {
                             System.out.println("Projet " + i + " :");
@@ -182,7 +182,7 @@ public class Main {
                         }
                     }
                     else {
-                        int[] budgets = {500, 400, 600, 300, 700};// si on a un budget de dimension 5
+                        int[] budgets = {50, 40, 60, 30, 70};// si on a un budget de dimension 5
                         EquipeMunicipale equipe = new EquipeMunicipale();
                         equipe.genererProjetsparSecteurs();
                         Menu.presentationEquipeMunicipale(equipe, 2);
@@ -287,6 +287,25 @@ public class Main {
                     VersSacADos convertisseur = new VersSacADos();
                     SacADos sac = convertisseur.FichierVersSacADos(fichier);
 
+                    if (sac != null) {
+                    	System.out.println("***************************************************************");
+                        System.out.println("\n** Liste d'objets lu dans le fichier **");
+                        
+                        int i = 1;
+                        for (Objet obj : sac.getObjets()) {
+                        	System.out.println("Objet " + i + " :");
+                        	System.out.println("  Utilité : " + obj.getUtilite());	
+
+                        	int[] couts = obj.getCouts();
+                        	
+                        	for (int c = 0; c < couts.length; c++) {
+                        		System.out.println("  Coût[" + c + "] : " + couts[c]);	
+                       		}
+                        	i++;
+                        }
+
+                        	
+                    }
                     System.out.println("Notre sac a dos est prêt, le fichier a proposé :" + sac.getObjets().size()+" objets.\n");
 
                     SacADos solution = resoudre(sac, menu, sc, 1);
