@@ -29,7 +29,8 @@ public class GloutonAjoutSolver{
 	       this.comparator = comparator;
 	}
 	
-	/** trie une liste d'objets du plus intéressant au moins intéressant en utilisant un algorithme de tri par sélection (selon un critère défini par le comparator)
+	/** trie une liste d'objets du plus intéressant au moins intéressant en utilisant un algorithme de tri par sélection 
+	 * (selon un critère défini par le comparator)
 	 * @param liste liste d'objets à comparer
 	 * @param comp comparator à utiliser
 	 *
