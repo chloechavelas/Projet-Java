@@ -19,7 +19,7 @@ public class Menu {
 	
 	
 	public int TypesContraintes(Scanner sc) {
-		System.out.println("**********************************");
+		System.out.println("*********************************");
 		System.out.println("**CHOIX DU TYPE DE CONTRAINTES**\n");
 		System.out.println("0-Retour");
 		System.out.println("1-Budgets par type d'impact(economique/environmental/social)");
@@ -28,10 +28,8 @@ public class Menu {
 	}
 	
 	public static void presentationEquipeMunicipale(EquipeMunicipale equipe, int typeContraintes) {
-
-	    System.out.println("=================================");
-	    System.out.println("PRÉSENTATION DE L'ÉQUIPE MUNICIPALE");
-	    System.out.println("=================================\n");
+		System.out.println("************************************");
+	    System.out.println("PRÉSENTATION DE L'ÉQUIPE MUNICIPALE\n");
 
 	    // Élu
 	    System.out.println("Élu :");
@@ -56,8 +54,9 @@ public class Menu {
 	    for (int i = 0; i < experts.length; i++) {
 	        System.out.println("  - " + experts[i]);
 	    }
+	    System.out.println();
 
-	    System.out.println("\n=================================\n");
+	   
 	}
 
 	public int choixSolver(Scanner sc) {
@@ -71,7 +70,7 @@ public class Menu {
 	}
 	
 	public int critereGlouton(Scanner sc) {
-		System.out.println("**********************************\n");
+		System.out.println("**********************************");
 		System.out.println("**CHOIX CRITÈRE GLOUTON AJOUT**\n");
 		System.out.println("0-Retour");
 		System.out.println("1-Methode somme des couts");

@@ -102,18 +102,13 @@ public class Main {
                 GloutonAjoutSolver ajoutSolver;
 
                 if (critere == 1) {
-                    ajoutSolver = new GloutonAjoutSolver(
-                        new GloutonAjoutComparator(k)
-                    );
-                } else {
-                    ajoutSolver = new GloutonAjoutSolver(
-                        new GloutonAjoutComparator2(k)
-                    );
+                    ajoutSolver = new GloutonAjoutSolver(new GloutonAjoutComparator(k));
+                } 
+                else {
+                    ajoutSolver = new GloutonAjoutSolver(new GloutonAjoutComparator2(k));
                 }
 
-                GloutonRetraitSolver solverRetrait =
-                    new GloutonRetraitSolver(ajoutSolver);
-
+                GloutonRetraitSolver solverRetrait =new GloutonRetraitSolver(ajoutSolver);
                 solution = solverRetrait.solve(sac);
                 break;
             }
@@ -163,7 +158,7 @@ public class Main {
                     VersSacADos convertisseur = new VersSacADos();
                     SacADos sac;
 
-                    if (typeContraintes == 1) {
+                    if (typeContraintes == 1) {// si on a un budget de dimension 3
                         int[] budgets = {1000, 800, 600};
                         EquipeMunicipale equipe = new EquipeMunicipale();
                         equipe.genererProjets();
@@ -187,7 +182,7 @@ public class Main {
                         }
                     }
                     else {
-                        int[] budgets = {500, 400, 600, 300, 700};
+                        int[] budgets = {500, 400, 600, 300, 700};// si on a un budget de dimension 5
                         EquipeMunicipale equipe = new EquipeMunicipale();
                         equipe.genererProjetsparSecteurs();
                         Menu.presentationEquipeMunicipale(equipe, 2);
@@ -195,7 +190,7 @@ public class Main {
                         ArrayList<Projet> projets = equipe.getProjets();
                         sac = convertisseur.ProjetVersSacADosSecteur(projets, budgets);
                       //Affichage des projets proposés
-                        System.out.println("\n** Projets proposés par l'équipe municipale **\n");
+                        System.out.println("\n** Projets proposés par l'équipe municipale **");
 
                         int i = 1;
                         for (Projet p : projets) {
@@ -212,10 +207,9 @@ public class Main {
 
                     SacADos solution = resoudre(sac, menu, sc, typeContraintes);
                     if (solution != null) {
-                        System.out.println("\n--- Résultat ---");
+                    	System.out.println("***************************************************************");
+                        System.out.println("\n** Résultat des Objets choisis apres la methode gloutonne. **");
                         
-                        System.out.println("\n--- Détail des objets sélectionnés ---");
-
                         int i = 1;
                         for (Objet obj : solution.getObjets()) {
                         	System.out.println("Objet " + i + " :");
@@ -224,13 +218,13 @@ public class Main {
                         	int[] couts = obj.getCouts();
                         	if(typeContraintes == 1) {
                         		for (int c = 0; c < couts.length; c++) {
-                        			System.out.println("  Coût[" + c + "] : " + couts[c]+"\n");	
+                        			System.out.println("  Coût[" + c + "] : " + couts[c]);	
                         		}
                         	}
                         	else {
                         		for(int j=0; j<5;j++) {
                         			if(couts[j]!=0) {
-                        				System.out.println("  Coût économique :"+ couts[j] + "\n");
+                        				System.out.println("  Coût économique :"+ couts[j]);
                         			}
                         		}
                         	}
@@ -284,7 +278,7 @@ public class Main {
                     // ============================
                     // CAS 2 : LECTURE DE FICHIER
                     // ============================
-                    System.out.println(">> Origine choisie : Lecture de fichier");
+                    System.out.println("Origine choisie : Lecture de fichier");
 
                     System.out.print("Nom/chemin du fichier : ");
                     sc.nextLine(); // nettoie le \n laissé par nextInt()
@@ -293,20 +287,34 @@ public class Main {
                     VersSacADos convertisseur = new VersSacADos();
                     SacADos sac = convertisseur.FichierVersSacADos(fichier);
 
-                    System.out.println("Sac à dos chargé. Objets = " + sac.getObjets().size());
+                    System.out.println("Notre sac a dos est prêt, le fichier a proposé :" + sac.getObjets().size()+" objets.\n");
 
                     SacADos solution = resoudre(sac, menu, sc, 1);
                     if (solution != null) {
-                        System.out.println("\n--- Résultat ---");
-                        System.out.println("Objets sélectionnés : " + solution.getObjets().size());
+                    	System.out.println("***************************************************************");
+                        System.out.println("\n** Résultat des Objets choisis apres la methode gloutonne. **");
+                        
+                        int i = 1;
+                        for (Objet obj : solution.getObjets()) {
+                        	System.out.println("Objet " + i + " :");
+                        	System.out.println("  Utilité : " + obj.getUtilite());	
+
+                        	int[] couts = obj.getCouts();
+                        	
+                        	for (int c = 0; c < couts.length; c++) {
+                        		System.out.println("  Coût[" + c + "] : " + couts[c]);	
+                       		}
+                        	i++;
+                        }
+
+                        	
                     }
-                    
                     break;
                 }
 
                 case 0:
                     quitter = true;
-                    System.out.println("Au revoir !");
+                    System.out.println("MERCI A BIENTOT !");
                     break;
 
                 default:
