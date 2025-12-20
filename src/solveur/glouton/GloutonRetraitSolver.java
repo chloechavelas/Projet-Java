@@ -122,7 +122,7 @@ public class GloutonRetraitSolver{
 	public SacADos solve(SacADos sac) {
 		int k=sac.getDimension();
 		int[] budgets=sac.getBudgets();
-
+		
 		List<Objet> S = new ArrayList<>(sac.getObjets());//c'est pas optimal parce que je le recalcule à chaque fois donc j'aimerai bien le calculer que dans la methode tri une seule fois
 	    GloutonRetraitComparator compRetrait = new GloutonRetraitComparator(budgets, S);//on transmet S au comparateur pour qu'il puisse calculer L et fmv
 	    //triRetrait(S, compRetrait);
