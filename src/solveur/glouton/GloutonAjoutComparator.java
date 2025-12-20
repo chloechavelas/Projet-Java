@@ -24,6 +24,9 @@ public class GloutonAjoutComparator implements  Comparator<Objet> {
 	 private final int k;
 	 
 	 public GloutonAjoutComparator(int k) {
+		 if (k <= 0) {
+	            throw new IllegalArgumentException("La dimension k doit être strictement positive.");
+	        }
 		 this.k = k;
 	 }
 	 
@@ -33,7 +36,20 @@ public class GloutonAjoutComparator implements  Comparator<Objet> {
 	  * */
 
 	 private double interet(Objet o){
+		 if (o == null) {
+	            throw new IllegalArgumentException("Objet null dans le comparator.");
+	        }
+
 		 int[] c = o.getCouts();
+		 
+		 if (c == null) {
+	            throw new IllegalArgumentException("Tableau de coûts null pour l'objet " + o.getId());
+	        }
+
+	        if (c.length != k) {
+	            throw new IllegalArgumentException("Dimension des coûts incompatible avec k pour l'objet " + o.getId());
+	        }
+	        
 		 int somme=0;
 		 for(int i=0; i<c.length; i++) {	 
 			 somme += c[i];
@@ -52,6 +68,9 @@ public class GloutonAjoutComparator implements  Comparator<Objet> {
 	  **/ 
 	 @Override
 	 public int compare(Objet o1, Objet o2) {
+		 if (o1 == null || o2 == null) {
+	            throw new IllegalArgumentException("Comparaison avec un objet null.");
+	      }
 		 double f1 = interet(o1);
 	     double f2 = interet(o2);
 	     

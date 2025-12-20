@@ -31,6 +31,10 @@ public class GloutonRetraitSolver{
 
 	private GloutonAjoutSolver ajoutSolver;
 	public GloutonRetraitSolver(GloutonAjoutSolver ajoutSolver) {
+		if (ajoutSolver == null) {
+            throw new IllegalArgumentException("Le solveur par ajout ne peut pas être null.");
+        }
+
 		this.ajoutSolver = ajoutSolver;
 	}
 	
@@ -42,8 +46,18 @@ public class GloutonRetraitSolver{
 	 */
 
 	public int[] Sommecouts(List<Objet> objets, int k) {
+		if (objets == null) {
+            throw new IllegalArgumentException("La liste d'objets est null.");
+        }
 		int[] somme = new int[k];
 		for (Objet o : objets) {
+			if (o == null) {
+                throw new IllegalArgumentException("Objet null dans la liste.");
+            }
+			int[] couts = o.getCouts();
+            if (couts.length != k) {
+                throw new IllegalArgumentException("Dimension des coûts incompatible.");
+            }
 	    	for(int i=0; i<k;i++) {
 	    		somme[i]+=o.getCouts()[i];
 	    	}
@@ -83,8 +97,18 @@ public class GloutonRetraitSolver{
 
 
 	public SacADos solve(SacADos sac) {
+		if (sac == null) {
+            throw new IllegalArgumentException("Le sac fourni est null.");
+        }
 		int k=sac.getDimension();
+        if (k <= 0) {
+            throw new IllegalArgumentException("Dimension du sac invalide.");
+        }
 		int[] budgets=sac.getBudgets();
+		if (budgets == null || budgets.length != k) {
+            throw new IllegalArgumentException("Budgets incompatibles avec la dimension.");
+        }
+
 
 
 		List<Objet> S = new ArrayList<>(sac.getObjets());

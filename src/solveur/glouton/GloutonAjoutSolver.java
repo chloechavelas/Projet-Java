@@ -26,7 +26,10 @@ public class GloutonAjoutSolver{
 	 * */
 
 	public GloutonAjoutSolver(Comparator<Objet> comparator) {
-	       this.comparator = comparator;
+		if (comparator == null) {
+            throw new IllegalArgumentException("Erreur : le comparateur ne peut pas être null.");
+        }
+		this.comparator = comparator;
 	}
 	
 	
@@ -37,10 +40,21 @@ public class GloutonAjoutSolver{
 	 * */
 
 	public SacADos solve(SacADos sac) { 
-			
+		if (sac == null) {
+	        throw new IllegalArgumentException("Erreur : le sac à dos fourni est null.");
+	    }
 		int k=sac.getDimension();
+		if (k <= 0) {
+	        throw new IllegalArgumentException("Erreur : dimension du sac invalide.");
+	    }
 		int[] budgets=sac.getBudgets();
-		
+		 if (budgets == null || budgets.length != k) {
+		        throw new IllegalArgumentException("Erreur : budgets incompatibles avec la dimension du sac.");
+		    }
+		List<Objet> objets = sac.getObjets();
+		if (objets == null) {
+		    throw new IllegalArgumentException("Erreur : la liste d'objets est null.");
+		 }
 		List<Objet> copie = new ArrayList<>(sac.getObjets());
 	    Collections.sort(copie, comparator);
 	    int[] somme= new int[k];
@@ -50,7 +64,13 @@ public class GloutonAjoutSolver{
 	    
 	    List<Objet> solution = new ArrayList<>();
 	    for (Objet o : copie) {
+	    	if (o == null) {
+                throw new IllegalArgumentException("Erreur : un objet null a été rencontré.");
+            }
 	    	int[] c = o.getCouts();
+	    	if (c == null || c.length != k) {
+                throw new IllegalArgumentException("Erreur : l'objet " + o.getId() + " a des coûts incompatibles avec la dimension du sac.");
+            }
 	    	Boolean test=true;
 	    	for(int i=0;i<k;i++) {
 	    		if (somme[i]+c[i]>budgets[i]) {

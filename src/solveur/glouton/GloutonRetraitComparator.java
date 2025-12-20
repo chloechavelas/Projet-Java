@@ -26,6 +26,9 @@ import java.util.List;
 * */
 
 public class GloutonRetraitComparator implements Comparator<Objet> {
+	
+	
+	
 	private int[] budgets;
 	private Random random = new Random();
 	private List<Objet> S; // S = liste d'objets courante, nécessaire pour calculer L et fmv
@@ -33,6 +36,18 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 
 	
 	public GloutonRetraitComparator(int[] budgets, List<Objet> S) {
+		if (budgets == null) {
+            throw new IllegalArgumentException("Erreur : le tableau des budgets ne peut pas être null.");
+        }
+
+        if (budgets.length == 0) {
+            throw new IllegalArgumentException("Erreur : le tableau des budgets est vide.");
+        }
+
+        if (S == null) {
+            throw new IllegalArgumentException("Erreur : la liste d'objets S ne peut pas être null.");
+        }
+		
 		this.budgets = budgets;
         this.S=S;
         this.L = calculerL();
@@ -49,7 +64,14 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 	
 		// Somme de tous les coûts dans S
 		for (Objet o : S) {
+			if (o == null) {
+	            throw new IllegalArgumentException("Erreur : un objet null est présent dans S.");
+	        }
+
 			int[] c = o.getCouts();
+			if (c == null || c.length != budgets.length) {
+	            throw new IllegalArgumentException("Erreur : les coûts de l'objet " + o.getId() + " sont incompatibles avec les budgets.");
+	        }
 			for(int i=0;i<budgets.length;i++) {
 				somme[i]+=c[i];
 			}
@@ -110,7 +132,9 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 	**/
 
 	public int compare(Objet o1, Objet o2) {
-		
+		if (o1 == null || o2 == null) {
+            throw new IllegalArgumentException("Erreur : comparaison avec un objet null.");
+        }
 		double f1 = fmv(o1);
 	    double f2 = fmv(o2);
 	    if (f1 < f2) return -1;
