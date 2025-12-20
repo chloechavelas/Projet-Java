@@ -49,8 +49,7 @@ public class SacADos {
 	        }
 
 	        if (o.getCouts().length != dimension) {
-	            throw new IllegalArgumentException(
-	                "Erreur: L'objet " + o.getId() + " a une dimension de coûts incompatible avec le sac");
+	            throw new IllegalArgumentException("Erreur: L'objet " + o.getId() + " a une dimension de coûts incompatible avec le sac");
 	        }
 	    }
 		
