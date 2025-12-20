@@ -14,7 +14,7 @@ public class GloutonAjoutComparator2 implements Comparator<Objet>{
 		 this.k = k;
 	 }
 	 
-	 /** calcul l'"intérêt" de l'objet en suivant la règle suivante : f(o1) = utilite(o1)/(cout0(o1) + cout1(o1) + cout2(o1))
+	 /** Calcule l'"intérêt" de l'objet en suivant la règle suivante : f(o1) = utilite(o1)/(cout0(o1) + cout1(o1) + cout2(o1))
 	  * @param o objet dont on souhaite calculer l'"intérêt"
 	  * @return intérêt de l'objet o selon formule ci-dessus
 	  * */
@@ -28,13 +28,13 @@ public class GloutonAjoutComparator2 implements Comparator<Objet>{
 			 }
 		 }
 		 if (maxCout == 0) {
-			 System.out.println("ERREUR : somme des coûts = 0 pour l'objet " + o.getId());
-	         //return false; voir chapitre gestion des erreurs
+			 System.out.println("ERREUR : somme des coûts = 0 pour l'objet " + o.getId() +". On ne peut pas diviser par 0");
+			 return (double) o.getUtilite()/0.1;
 	      }
 		 return (double) o.getUtilite() / maxCout;
 	 }
 	 
-	 /** compare deux objets o1 et o2 en suivant la règle suivante : o1 est plus intéressant que o2 si interet(o1) > interet(o2)
+	 /** Compare deux objets o1 et o2 en suivant la règle suivante : o1 est plus intéressant que o2 si interet(o1) > interet(o2)
 	  * @param o1 premier objet que l'on souhaite comparer
 	  * @param o2 deuxième objet que l'on souhaite comparer
 	  * @return -1 si l'objet 1 est considéré comme plus intéressant que l'objet 2 et 1 sinon
@@ -47,18 +47,21 @@ public class GloutonAjoutComparator2 implements Comparator<Objet>{
 	     if (f1 > f2) return -1; 
 	     if (f1 < f2) return 1; 
 	     
-	     if (k==3) {//si la dimension du budget est de 3
-	    	 int env1 = o1.getCouts()[1];//on considere que le cout env est le deuxieme de la liste des couts
+	     if (k==3) {// Si la dimension du budget est de 3
+	    	 int env1 = o1.getCouts()[1];// On considère que le coût environnemental est le deuxième de la liste des coûts
 	    	 int env2 = o2.getCouts()[1];
 	    	 if (env1 < env2) return -1; 
 	    	 if (env1 > env2) return 1;
 	    	 
-	    	 int soc1 = o1.getCouts()[2];//on considere que le cout soc ->3eme de la liste couts
+	    	 int soc1 = o1.getCouts()[2];// On considère que le coût social est le troisième de la liste couts associé à l'objet
 	    	 int soc2 = o2.getCouts()[2];
 	    	 if (soc1 < soc2) return -1;
 	    	 if (soc1 > soc2) return 1;
+
 	     }
-	       return random.nextBoolean() ? -1 : 1;
+	     return random.nextBoolean() ? -1 : 1;
+
+	     
 	 }
 
 

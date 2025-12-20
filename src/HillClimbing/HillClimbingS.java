@@ -1,16 +1,16 @@
 package HillClimbing;
 
-import java.util.List; // voir si tout modifier en ArrayList
-import java.util.ArrayList; // voir si tout modifier en ArrayList
+import java.util.List; 
+import java.util.ArrayList;
 import sacADos.Objet;
 import sacADos.SacADos;
 import java.util.Collections;
 
-// voir si dans nos méthodes de résolution, on manipule des sacs ou des listes d'objets
+
 
 public class HillClimbingS {
 	
-	//ajouter constructeur
+	
 	
 	/**
 	 * Permet d'obtenir une liste qui contient les objets de O qui ne sont pas dans S
@@ -71,7 +71,6 @@ public class HillClimbingS {
 	 * @param nbVoisins
 	 * @return une liste de voisin de S
 	 */
-	//voir si on considère pas plutôt O et S comme des sac à dos et donc pas besoin de mettre budgets en argument
 	public List<Voisin> CreationListeVoisins(List<Objet> S, List<Objet> A, int nbVoisins, int [] budgets) {
 		
 		// Validation des arguments
@@ -105,16 +104,10 @@ public class HillClimbingS {
 	    }
 
 		
-		
-		
-		
-		// création listeVoisin vide
-		
 		List<Voisin> listeVoisin = new ArrayList<>();
-		//int lgrVoisin = listeVoisin.size();
+		
 
-		// on ajoute des voisins dans listeVoisin tant qu'on a pas trouvé nbVoisins voisins valides
-		// voir si mettre deux while à la place pour ajouter la condition lgrVoisin <= nbVoisins
+		// On ajoute des voisins dans listeVoisin tant qu'on a pas trouvé nbVoisins voisins valides
 		
 		if (nbVoisins>0) {
 			
@@ -122,10 +115,10 @@ public class HillClimbingS {
 				 
 			        for (int j=0; j < A.size() && listeVoisin.size() < nbVoisins; j++) {
 			            
-			        	// copie de S pour ne pas modifier directement la solution initiale
+			        	// Copie de S pour ne pas modifier directement la solution initiale
 			        	List<Objet> voisinNew = new ArrayList<>(S);
 			        	
-			        	// on remplace le i-ème objet de S par le j-ième objet de A
+			        	// On remplace le i-ème objet de S par le j-ième objet de A
 			        	voisinNew.set(i,A.get(j));
 			        	
 			        	Voisin v = new Voisin(voisinNew);
@@ -140,17 +133,17 @@ public class HillClimbingS {
 			    }
 		}
 		
-		// cas où on génère l'ensemble des voisins
+		// Cas où on génère l'ensemble des voisins
 		else if (nbVoisins == -1) {
 			
 			for (int i=0; i < S.size(); i++) {
 				 
 		        for (int j=0; j < A.size(); j++) {
 		            
-		        	// copie de S pour ne pas modifier directement la solution initiale
+		        	// Copie de S pour ne pas modifier directement la solution initiale
 		        	List<Objet> voisinNew = new ArrayList<>(S);
 		        	
-		        	// on remplace le i-ème objet de S par le j-ième objet de A
+		        	// On remplace le i-ème objet de S par le j-ième objet de A
 		        	voisinNew.set(i,A.get(j));
 		        	
 		        	Voisin v = new Voisin(voisinNew);
@@ -165,32 +158,17 @@ public class HillClimbingS {
 			
 		}
 		
-		
-		
-		
-		 
 		 return listeVoisin;
 		 
-		 // if (voisin.estRecevable(budgets)) { ... }
-
-		
-		
-
-		// double boucle qui parcourt la liste S' puis la liste A'
-			
-			// on génère un voisin V
-			// si V est recevable on l'ajoute à la liste
-			// on s'arrête dès que listeVoisins contient nbVoisins élément
-		
 	}
 	
 	
 	/**
-	 * Renvoie la solution optimale parmi tous les voisins de la liste d'objet S passé en argument
-	 * @param S
-	 * @param O
+	 * Renvoie la solution optimale parmis tous les voisins de la liste d'objets S passé en argument
+	 * @param S solution initiale
+	 * @param O liste d'objets dont on dispose au départ
 	 * @param budgets
-	 * @return solution optimale sous forme de sac
+	 * @return nouvelle solution optimale sous forme de sac, obtenue par la méthode de Hill Climbing
 	 */
 	
 	public SacADos solve(List<Objet> S, List<Objet> O, int[] budgets){
@@ -205,7 +183,7 @@ public class HillClimbingS {
 	    if (budgets == null) {
 	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être null.");
 	    }
-	    // voir si laisser
+	   
 	    if (budgets.length == 0) {
 	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être vide.");
 	    }
@@ -215,7 +193,7 @@ public class HillClimbingS {
 	        }
 	    }
 
-	    // On empêche les null dans les listes
+	    // On empêche les éléments null dans les listes
 	    for (Objet o : S) {
 	        if (o == null) {
 	            throw new IllegalArgumentException("Erreur : La liste S ne doit pas contenir null.");
@@ -243,7 +221,7 @@ public class HillClimbingS {
 		
 		List<Objet> solution = new ArrayList<>(S);
 		
-		int nbIterationMax = 10; //voir si modif
+		int nbIterationMax = 10; // Permet de faire en sorte que la boucle ne soit pas infinie
 		int iterations = 0;
 		boolean amelioration = true;
 		
@@ -251,13 +229,11 @@ public class HillClimbingS {
 		
 			List<Objet> A = Difference(O, solution);
 			
-			// Copie de S : on sait jamais si on doit conserver la première
+			// Copie de S 
 			List<Objet> S_prime = new ArrayList<>(solution);
-	
 			
-			
-			// 
-			int nbVoisins = -1; //
+			// On initialise à -1 pour indique à la méthode CreationListeVoisins qu'on souhaite générer tous les voisins de S et pas seulement un nombre limité
+			int nbVoisins = -1; 
 			
 			
 			List<Voisin> listeVoisins = CreationListeVoisins(S_prime,A,nbVoisins, budgets);
@@ -266,9 +242,7 @@ public class HillClimbingS {
 				break;
 			}
 			
-			// calcul de l'objectif pour chaque voisin avec la méthode public int ObjectifVoisin() de la classe Voisin
-			// choix du meilleur Voisin en fonction du meilleur objectif (si égalité voir si faire un choix aléatoirement ou trouver un autre critère ex sommes des coutsEnv la + petite à voir)
-			
+			// Calcul de l'objectif (somme des utilités de tous les objets de la liste) pour chaque voisin avec la méthode public int ObjectifVoisin() de la classe Voisin
 			 Voisin voisinSolution = new Voisin(solution);
 	         int objectifSolution = voisinSolution.ObjectifVoisin();
 	         
@@ -284,13 +258,13 @@ public class HillClimbingS {
 	                }
 	            }
 			
-	         
+			// Choix du meilleur Voisin en fonction du meilleur objectif 
 	         if (meilleurObjectif >= objectifSolution) {
 	                // On améliore la solution
 	                solution = new ArrayList<>(meilleurVoisin.getVoisin());
 	                iterations++;
 	            } else {
-	                // Pas d'amélioration → on s'arrête
+	                // Si on n'a pas d'amélioration, on s'arrête
 	                amelioration = false;
 	            }
 		
@@ -304,11 +278,11 @@ public class HillClimbingS {
 	
 	
 	/**
-	 * Renvoie la solution optimale parmi un nombre fixé voisins (généré aléatoirement) de la liste d'objet S passé en argument
-	 * @param S
-	 * @param O
+	 * Renvoie la solution optimale parmis un nombre fixé voisins (généré aléatoirement) de la liste d'objet S (solution initiale) passé en argument
+	 * @param S solution initiale
+	 * @param O liste d'objets dont on dispose au départ
 	 * @param budgets
-	 * @return solution optimale sous forme de sac
+	 * @return nouvelle solution optimale sous forme de sac, obtenue par la méthode de Hill Climbing
 	 */
 	public SacADos solveAlea(List<Objet> S, List<Objet> O, int[] budgets){
 
@@ -322,7 +296,6 @@ public class HillClimbingS {
 	    if (budgets == null) {
 	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être null.");
 	    }
-	    // voir si laisser
 	    if (budgets.length == 0) {
 	        throw new IllegalArgumentException("Erreur : Le tableau budgets ne doit pas être vide.");
 	    }
@@ -332,7 +305,7 @@ public class HillClimbingS {
 	        }
 	    }
 
-	    // On empêche les null dans les listes
+	    // On empêche les éléments null dans les listes
 	    for (Objet o : S) {
 	        if (o == null) {
 	            throw new IllegalArgumentException("Erreur : La liste S ne doit pas contenir null.");
@@ -362,43 +335,24 @@ public class HillClimbingS {
 		
 		List<Objet> solution = new ArrayList<>(S);
 		
-		int nbIterationMax = 10; //voir si modif
+		int nbIterationMax = 10; 
 		int iterations = 0;
 		boolean amelioration = true;
-		
-		
-		
-		// initialisation de t=1
-		
-		// initialisation nbS à O : s'incrémente dès que 
-		
-		// création de la liste A qui comprend tous les objets de O qui ne sont pas dans la solution initiale S
-		
-		// initialisation variable nbVoisins de manière arbitraire ou aléatoirement entre 8 et 12 
-		
-		// création S' : liste S dont les objets ont été permuté aléatoirement
-		
-		// création A' : liste A dont les objets ont été permuté aléatoirement
 		
 		while (amelioration && iterations < nbIterationMax) {
 		
 			List<Objet> A = Difference(O, solution);
 			
-			// Copie de S : on sait jamais si on doit conserver la première
+			// Copie de S 
 			List<Objet> S_prime = new ArrayList<>(solution);
 	
-			// Permutation (mélange aléatoire)
+			// Permutation des éléments de S de façon aléatoire
 			Collections.shuffle(S_prime);
 			
-			
+			// Permutation des éléments de S de façon aléatoire
 			Collections.shuffle(A);
 			
-			// voir si sélectionner un chiffre aléatoirement entre 8 et 12
-			int nbVoisins = 10; //
-			
-			// int valeur = voisin.getObjectif();
-	
-			// création listeVoisin
+			int nbVoisins = 10;
 			
 			List<Voisin> listeVoisins = CreationListeVoisins(S_prime,A,nbVoisins, budgets);
 			
@@ -406,8 +360,7 @@ public class HillClimbingS {
 				break;
 			}
 			
-			// calcul de l'objectif pour chaque voisin avec la méthode public int ObjectifVoisin() de la classe Voisin
-			// choix du meilleur Voisin en fonction du meilleur objectif (si égalité voir si faire un choix aléatoirement ou trouver un autre critère ex sommes des coutsEnv la + petite à voir)
+			// Calcul de l'objectif pour chaque voisin avec la méthode public int ObjectifVoisin() de la classe Voisin
 			
 			 Voisin voisinSolution = new Voisin(solution);
 	         int objectifSolution = voisinSolution.ObjectifVoisin();
@@ -415,6 +368,7 @@ public class HillClimbingS {
 	         Voisin meilleurVoisin = listeVoisins.get(0);
 	         int meilleurObjectif = meilleurVoisin.ObjectifVoisin();
 			
+	      // Choix du meilleur Voisin en fonction du meilleur objectif 
 	         for (Voisin v : listeVoisins) {
 	                int objVoisin = v.ObjectifVoisin();
 
@@ -425,19 +379,14 @@ public class HillClimbingS {
 	            }
 			
 			
-			// on choisit le meilleur voisin dans listeVoisin puis on le compare à solution
-			
-			// si l'objectif du meilleur voisin est strictement supérieur à celui de la solution courante alors la solution courante de vient le meilleur voisin et on reprend le procédé
-			// initialiser un compteur au préalable pour appeler la fonction récursivement seulement un nombre limité de fois (ex:8), sinon cela va être infini
-			// si ce n'est pas le cas on renvoie la solution courante
-	         
-	         
+			// On choisit le meilleur voisin de listeVoisin puis on le compare à solution initiale / courante
+		
 	         if (meilleurObjectif >= objectifSolution) {
 	                // On améliore la solution
 	                solution = new ArrayList<>(meilleurVoisin.getVoisin());
 	                iterations++;
 	            } else {
-	                // Pas d'amélioration → on s'arrête
+	                // Si on n'a pas d'amélioration, on s'arrête
 	                amelioration = false;
 	            }
 		
@@ -448,11 +397,4 @@ public class HillClimbingS {
 		return sacSolution;
 		
 	}
-	
-	
-	
-	
-	
-	
-
 }

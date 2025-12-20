@@ -24,10 +24,37 @@ public class SacADos {
 	
 	/** Constructeur
 	 * @param dimension dimension du sac
-	 * @param budgets tableau avec les trois budgets du sac (économique, environnemental, social)
-	 * @param objets liste d'objets contenu dans le sac à dos
+	 * @param budgets tableau avec les budgets du sac 
+	 * @param objets liste d'objets contenue dans le sac à dos
 	 * */
 	public SacADos(int dimension, int[] budgets, List<Objet> objets ) {
+		
+		if (dimension <= 0) {
+	        throw new IllegalArgumentException("Erreur: La dimension du sac doit être strictement positive");
+	    }
+
+	    if (budgets == null) {
+	        throw new IllegalArgumentException("Erreur: Le tableau des budgets ne peut pas être null");
+	    }
+
+	    if (budgets.length != dimension) {
+	        throw new IllegalArgumentException(
+	            "Erreur: Le nombre de budgets ne correspond pas à la dimension du sac"
+	        );
+	    }
+	    
+	    for (Objet o : objets) {
+	        if (o == null) {
+	            throw new IllegalArgumentException("Erreur: La liste contient un objet null");
+	        }
+
+	        if (o.getCouts().length != dimension) {
+	            throw new IllegalArgumentException(
+	                "Erreur: L'objet " + o.getId() + " a une dimension de coûts incompatible avec le sac");
+	        }
+	    }
+		
+		
 		
 		this.dimension = dimension; // nombre de budgets
 		this.budgets = budgets;
@@ -49,6 +76,9 @@ public class SacADos {
 	 *
 	 * */
     public int[] getBudgets() {
+    	if (budgets == null) {
+            throw new IllegalStateException("Erreur: Les budgets ne sont pas initialisés");
+        }
        return budgets;
     }
 

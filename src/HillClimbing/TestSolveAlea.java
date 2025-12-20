@@ -13,7 +13,7 @@ import sacADos.SacADos;
 public class TestSolveAlea {
    
    
-// Méthodes que l'on va utiliser ultérieurement dans nos test
+// Méthodes (helpers) que l'on va utiliser ultérieurement dans nos tests
 	
 	/**
 	 * Vérifie si un objet est contenu dans une liste
@@ -29,7 +29,7 @@ public class TestSolveAlea {
    }
    
    /**
-    * Vérifie que tous les objets de S appartient à O
+    * Vérifie que tous les objets de S appartiennent à O
     * @param S liste d'objet
     * @param O liste d'objet
     */
@@ -333,18 +333,14 @@ public class TestSolveAlea {
 
        List<Objet> objetsSolution = resultat.getObjets();
 
-       // Comme S ne contient qu'un seul objet, même mélangé, la seule amélioration possible
-       // est de remplacer oFaible par oFort.
-       assertEquals(1, objetsSolution.size(),
-               "La solution finale devrait contenir exactement 1 objet.");
-       assertTrue(objetsSolution.contains(oFort),
-               "La solution finale devrait contenir l'objet de plus grande utilité.");
-       assertFalse(objetsSolution.contains(oFaible),
-               "La solution finale ne devrait plus contenir l'objet de faible utilité.");
+       // Comme S ne contient qu'un seul objet, même mélangé, la seule amélioration possible est de remplacer oFaible par oFort.
+       assertEquals(1, objetsSolution.size(), "La solution finale devrait contenir exactement 1 objet.");
+       assertTrue(objetsSolution.contains(oFort), "La solution finale devrait contenir l'objet de plus grande utilité.");
+       assertFalse(objetsSolution.contains(oFaible), "La solution finale ne devrait plus contenir l'objet de faible utilité.");
    }
 
    /**
-    * Vérification que la solution ne change lorsqu'elle est déjà optimale
+    * Vérification que la solution ne change pas lorsqu'elle est déjà optimale
     * 
     * O = {oFort, oFaible}
     * S = {oFort}
@@ -375,12 +371,9 @@ public class TestSolveAlea {
 
        List<Objet> objetsSolution = resultat.getObjets();
 
-       assertEquals(1, objetsSolution.size(),
-               "La solution finale doit contenir 1 objet.");
-       assertTrue(objetsSolution.contains(oFort),
-               "La solution finale doit toujours contenir l'objet de forte utilité.");
-       assertFalse(objetsSolution.contains(oFaible),
-               "La solution finale ne doit pas contenir un voisin moins bon.");
+       assertEquals(1, objetsSolution.size(), "La solution finale doit contenir 1 objet.");
+       assertTrue(objetsSolution.contains(oFort), "La solution finale doit toujours contenir l'objet de forte utilité.");
+       assertFalse(objetsSolution.contains(oFaible), "La solution finale ne doit pas contenir un voisin moins bon.");
    }
 
    /**
@@ -392,17 +385,17 @@ public class TestSolveAlea {
    public void testSolveAlea_3RespecteTousLesBudgets() {
 
        // Objet peu coûteux
-       Objet oOk = new Objet(5, new int[]{1, 1, 1});
+       Objet oPeuCouteux = new Objet(5, new int[]{1, 1, 1});
        // Objet trop coûteux pour le budget
        Objet oTropCher = new Objet(100, new int[]{10, 10, 10});
 
        List<Objet> O = new ArrayList<>();
-       O.add(oOk);
+       O.add(oPeuCouteux);
        O.add(oTropCher);
 
        // Solution initiale : sac avec l'objet peu coûteux
        List<Objet> S = new ArrayList<>();
-       S.add(oOk);
+       S.add(oPeuCouteux);
 
        // Budgets insuffisants pour accepter oTropCher
        int[] budgets = new int[]{3, 3, 3};
@@ -413,10 +406,8 @@ public class TestSolveAlea {
 
        List<Objet> objetsSolution = resultat.getObjets();
 
-       assertTrue(objetsSolution.contains(oOk),
-               "La solution doit contenir l'objet qui respecte les budgets.");
-       assertFalse(objetsSolution.contains(oTropCher),
-               "La solution ne doit pas contenir l'objet trop coûteux.");
+       assertTrue(objetsSolution.contains(oPeuCouteux),"La solution doit contenir l'objet qui respecte les budgets.");
+       assertFalse(objetsSolution.contains(oTropCher), "La solution ne doit pas contenir l'objet trop coûteux.");
    }
    
 
@@ -429,7 +420,7 @@ public class TestSolveAlea {
    public void testSolveAlea_ChoisitLeMeilleurVoisinParmiPlusieurs() {
        HillClimbingS solver = new HillClimbingS();
 
-       // S.size=2, A.size=2 => 4 voisins max, donc même avec shuffle, on peut tous les tester
+       // S.size=2, A.size=2 => 4 voisins maximum, donc même avec shuffle, on peut tous les tester
        Objet s1 = new Objet(1, new int[]{1, 1, 1});
        Objet s2 = new Objet(1, new int[]{1, 1, 1});
 
@@ -495,7 +486,7 @@ public class TestSolveAlea {
 
        HillClimbingS solver = new HillClimbingS();
 
-       // Beaucoup de voisins : S 6 objets, A 6 objets -> 36 voisins possibles
+       // Beaucoup de voisins : S contient 6 objets et A aussi => 36 voisins possibles
        int[] budgets = new int[] { 100, 100, 100 };
 
        List<Objet> S = new ArrayList<>();
@@ -518,11 +509,11 @@ public class TestSolveAlea {
 
        int objFinal = new Voisin(res.getObjets()).ObjectifVoisin();
 
-       // L'algo fait des améliorations si meilleurObjectif >= objectifSolution
-       // Donc l'objectif final ne doit pas être inférieur à l'objectif initial.
+       // L'algorithme fait des améliorations si meilleurObjectif >= objectifSolution
+       // Donc l'objectif final ne doit pas être inférieur à l'objectif initial
        assertTrue(objFinal >= objInitial, "Avec beaucoup de voisins, l'objectif ne doit jamais diminuer");
 
-       //  toujours recevable
+       // On vérifie que la nouvelle solution est toujours recevable
        assertTrue(new Voisin(res.getObjets()).estRecevable(budgets));
        assertSolutionIncluseDansO_parId(res.getObjets(), O);
    }

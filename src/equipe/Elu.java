@@ -23,7 +23,6 @@ public class Elu extends Personne {
 
     /**
      * Attribue un bénéfice à un projet.
-     *
      * @param p projet auquel on attribue un bénéfice
      */
     public void attribuerBenefice(Projet p) {

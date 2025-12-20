@@ -28,43 +28,6 @@ public class Voisin {
 		return voisin;
 	}
 	
-	
-	/**
-	 * 
-	 * @param budgets
-	 * @return
-	 */
-	
-	// à modifier pour adapter à liste budegts de pas forcément trois couts
-	/**public boolean estRecevable(int[] budgets) {
-		
-		// vérification des contraintes de budget pour chaque budget
-		// fonction qui prend une liste d'objet et un entier B et vérifie que la somme des coût d'un tel budget est inférieur à B
-		
-		
-		int budgetEco = budgets[0];
-		int budgetEnv = budgets[1];
-		int budgetSoc = budgets[2];
-		
-		// ordre défini arbitrairement, voir si modifier pour généraliser le problème
-		int indEco = 0;
-		int indEnv = 1;
-		int indSoc = 2;
-		
-		boolean respectEco = Objet.respectBudget(voisin, budgetEco, indEco);
-		boolean respectEnv = Objet.respectBudget(voisin, budgetEnv, indEnv);
-		boolean respectSoc = Objet.respectBudget(voisin, budgetSoc, indSoc);
-		
-		return respectEco && respectEnv && respectSoc;
-		
-		
-	}
-	
-	//
-	///
-	///
-	 */
-	
 	/**
 	 * Indique si tous les voisins respectent les contraintes de coûts associées à chacun des différents budgets
 	 * @param budgets
@@ -100,8 +63,6 @@ public class Voisin {
 	    // cas où tous les budgets sont respectés
 	    return true;
 	}
-
-	
 	
 	/**
 	 * Calcule la somme totale des utilités de tous les objets contenus dans une liste
