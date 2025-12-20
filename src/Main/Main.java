@@ -1,7 +1,10 @@
 package Main;
 
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
+import java.io.FileNotFoundException;
+
 
 import equipe.EquipeMunicipale;
 import equipe.Projet;
@@ -13,6 +16,7 @@ import solveur.glouton.GloutonAjoutComparator2;
 import solveur.glouton.GloutonAjoutSolver;
 import solveur.glouton.GloutonRetraitSolver;
 import HillClimbing.HillClimbingS;
+import HillClimbing.Voisin;
 
 public class Main {
 
@@ -21,28 +25,112 @@ public class Main {
 	        System.out.println();
 	    }
 	}
+	
+	private static int[] budgetsAleatoiresImpacts() {
+	    Random rand = new Random();
 
+	    int eco = 300 + rand.nextInt(300);   // 300..599
+	    int env = 300 + rand.nextInt(300);   // 300..599
+	    int soc = 300 + rand.nextInt(300);   // 300..599
+
+	    int[] budgets = new int[] { eco, env, soc };
+	    return budgets;
+	}
+
+
+	private static int[] budgetsAleatoiresSecteurs() {
+	    Random rand = new Random();
+
+	    int sport = 200 + rand.nextInt(201);       
+	    int sante = 200 + rand.nextInt(201);       // 200..399
+	    int education = 200 + rand.nextInt(201);   // 200..399
+	    int culture = 200 + rand.nextInt(201);     // 200..399
+	    int attract = 200 + rand.nextInt(201);     // 200..399
+	    int[] budgets = new int[] { sport,sante,education,culture,attract };
+
+	    return budgets;
+	}
+
+
+	private static SacADos appliquerHillClimbing(SacADos sac, SacADos solution, Menu menu, Scanner sc, int typeContraintes) {
+
+	    if (solution == null) {
+	        System.out.println("Aucune solution gloutonne à améliorer.");
+	        return null;
+	    }
+
+	    int choixHC = menu.choixHillClimbing(sc);
+	    clearScreen();
+
+	    if (choixHC != 1 && choixHC != 2) {
+	        // 0 => ne pas appliquer HC
+	        return solution;
+	    }
+
+	    HillClimbingS hc = new HillClimbingS();
+
+	    // Valeur de la solution gloutonne
+	    Voisin solglouton = new Voisin(solution.getObjets());
+	    int valeurGloutonne = solglouton.ObjectifVoisin();
+
+	    SacADos solutionHC;
+	    if (choixHC == 1) {
+	        solutionHC = hc.solve(solution.getObjets(), sac.getObjets(), sac.getBudgets());
+	    } 
+	    else {
+	        solutionHC = hc.solveAlea(solution.getObjets(), sac.getObjets(), sac.getBudgets());
+	    }
+		System.out.println("\n*************************************");
+	    System.out.println("** Résultat après Hill Climbing :\n**");
+	    System.out.println("* Somme des utilités de la solution gloutonne(avant Hill Climbing : " + valeurGloutonne);
+
+
+	    // Valeur après HC
+	    Voisin voisin = new Voisin(solutionHC.getObjets());
+	    int valeurClimbing = voisin.ObjectifVoisin();
+	    System.out.println("* Somme des utilités après Hill Climbing : " + valeurClimbing + "\n");
+
+	    // Affichage des objets retenus
+	  
+        
+        System.out.println("* Résultat des Objets choisis apres Hill Climbing:");
+            
+        int i = 1;
+        for (Objet obj : solutionHC.getObjets()) {
+        	System.out.println("Objet " + i + " :");
+        	System.out.println("  Utilité : " + obj.getUtilite());	
+
+            int[] couts = obj.getCouts();
+            if(typeContraintes == 1) {
+            	for (int c = 0; c < couts.length; c++) {
+            		System.out.println("  Coût[" + c + "] : " + couts[c]);	
+            	}
+            }
+            else {
+            	for(int j=0; j<5;j++) {
+            		if(couts[j]!=0) {
+            			System.out.println("  Coût économique :"+ couts[j]);
+            		}
+            	}
+            }
+
+            i++;
+         }
+	    return solutionHC;
+	}
+
+	
     // Helper : évite de dupliquer le code "choix solveur + exécution"
     private static SacADos resoudre(SacADos sac, Menu menu, Scanner sc, int typeContraintes) {
 
-        // 4) Choix du solveur
-        int choixSolveur = -1;
-        boolean retourSolveur = true;
+       
+        int choixSolveur = menu.choixSolver(sc);
 
-        while (retourSolveur) {
-            choixSolveur = menu.choixSolver(sc);
-
-            if (choixSolveur == 0) {
-                return null; // retour
-            }
-
-            if (choixSolveur == 1 || choixSolveur == 2) {
-                retourSolveur = false;
-            } 
-            else {
-                System.out.println("Choix invalide.");
-            }
+        if (choixSolveur == 0) {
+            return null; // retour
         }
+        // ici, choixSolveur est forcément 1 ou 2
+
 
         // 5) Exécution du solveur
         SacADos solution = null;
@@ -51,20 +139,18 @@ public class Main {
             case 1: {
             	
                 // Glouton ajout + choix critère
-                int critere = -1;
+                int critere;
                 if(typeContraintes==2) {
             		critere=1;
             	}
                 else {
-                	boolean retourCritere = true;
+                	critere = menu.critereGlouton(sc);
 
-                	while (retourCritere) {
-                		critere = menu.critereGlouton(sc);
-
-                		if (critere == 0) return null; // retour solveur
-                		if (critere == 1 || critere == 2) retourCritere = false;
-                		else System.out.println("Choix invalide.");
+                	if (critere == 0) {
+                	    break; 
                 	}
+                	
+
                 }
               
                 int k = sac.getDimension();
@@ -81,21 +167,19 @@ public class Main {
             }
 
             case 2: {
-                // ===== Glouton RETRAIT =====
-                int critere = -1;
+                //glouton retrait
+                int critere;
                 if(typeContraintes==2) {
             		critere=1;
             	}
                 else {
-                	boolean retourCritere = true;
+                	critere = menu.critereGlouton(sc);
 
-                	while (retourCritere) {
-                		critere = menu.critereGlouton(sc);
-
-                		if (critere == 0) return null; // retour solveur
-                		if (critere == 1 || critere == 2) retourCritere = false;
-                		else System.out.println("Choix invalide.");
+                	if (critere == 0) {
+                	    break; 
                 	}
+                
+
                 }
                 
                 int k = sac.getDimension();
@@ -121,228 +205,222 @@ public class Main {
         return solution;
     }
 
-    public static void main(String[] args) throws Exception {
+    public static void main(String[] args){
 
-        System.out.println("BIENVENUE SUR LE SITE OFFICIEL DE LA MAIRIE DE DAUPHINE CITY");
+        System.out.println("BIENVENUE SUR LE SITE OFFICIEL DE LA MAIRIE DE DAUPHINE CITY\n");
 
-        Scanner sc = new Scanner(System.in);
-        Menu menu = new Menu();
-        boolean quitter = false;
+       
 
-        do {
+        try(Scanner sc = new Scanner(System.in);) {
+        	Menu menu = new Menu();
+            boolean quitter = false;
+        	do {
         
-            int origine = menu.menuOrigineDonnees(sc);
+        		int origine = menu.menuOrigineDonnees(sc);
             
 
 
-            switch (origine) {
+        		switch (origine) {
 
-                case 1: {
-                    // ============================
-                    // CAS 1 : ÉQUIPE MUNICIPALE
-                    // ============================
-                    int typeContraintes = -1;
-                    boolean retourContraintes = true;
+        			case 1: {
+        				
+        				int typeContraintes = menu.TypesContraintes(sc);
+        				clearScreen();
 
-                    while (retourContraintes) {
-                    	
-                        typeContraintes = menu.TypesContraintes(sc);
-                        clearScreen();
-                        if (typeContraintes == 0) break;
-                        if (typeContraintes == 1 || typeContraintes == 2) retourContraintes = false;
-                        else System.out.println("Choix invalide.");
-                    }
-                    if (typeContraintes == 0) break;
+        				if (typeContraintes == 0) {
+        				    break; // retour menu principal
+        				}
+        				// ici typeContraintes est forcément 1 ou 2
 
                    
-                    VersSacADos convertisseur = new VersSacADos();
-                    SacADos sac;
+        				VersSacADos convertisseur = new VersSacADos();
+        				SacADos sac;
 
-                    if (typeContraintes == 1) {// si on a un budget de dimension 3
-                        int[] budgets = {100, 80, 60};
-                        EquipeMunicipale equipe = new EquipeMunicipale();
-                        equipe.genererProjets();
-                        Menu.presentationEquipeMunicipale(equipe, 1);
+        				if (typeContraintes == 1) {// si on a un budget de dimension 3
+        					int[] budgets = budgetsAleatoiresImpacts();
+        					System.out.println("**************************************************");
 
-                        ArrayList<Projet> projets = equipe.getProjets();
-                        sac = convertisseur.ProjetVersSacADos(projets, budgets);
-                        //Affichage des projets proposés
-                        System.out.println("\n** Projets proposés par l'équipe municipale **");
+        					System.out.println("* Budgets aléatoires(éco/env/social) :"+ budgets[0] + ", " + budgets[1] + ", " + budgets[2]);
+
+        					EquipeMunicipale equipe = new EquipeMunicipale();
+        					equipe.genererProjets();
+        					Menu.presentationEquipeMunicipale(equipe, 1);
+
+        					ArrayList<Projet> projets = equipe.getProjets();
+        					sac = convertisseur.ProjetVersSacADos(projets, budgets);
+        					//Affichage des projets proposés
+        					System.out.println("\n**********************************************");
+        					System.out.println("** Projets proposés par l'équipe municipale **");
               
-                        int i = 1;
-                        for (Projet p : projets) {
-                            System.out.println("Projet " + i + " :");
-                            System.out.println("  Secteur : " + p.getSecteur());
-                            System.out.println("  Bénéfice : " + p.getBenefice());
-                            System.out.println("  Coût économique : " + p.getCoutEco());
-                            System.out.println("  Coût social : " + p.getCoutSocial());
-                            System.out.println("  Coût environnemental : " + p.getCoutEnvironnement());
-                            System.out.println();
-                            i++;
-                        }
-                    }
-                    else {
-                        int[] budgets = {50, 40, 60, 30, 70};// si on a un budget de dimension 5
-                        EquipeMunicipale equipe = new EquipeMunicipale();
-                        equipe.genererProjetsparSecteurs();
-                        Menu.presentationEquipeMunicipale(equipe, 2);
+        					int i = 1;
+        					for (Projet p : projets) {
+        						System.out.println("Projet " + i + " :");
+        						System.out.println("  Secteur : " + p.getSecteur());
+        						System.out.println("  Bénéfice : " + p.getBenefice());
+                            	System.out.println("  Coût économique : " + p.getCoutEco());
+                            	System.out.println("  Coût social : " + p.getCoutSocial());
+                            	System.out.println("  Coût environnemental : " + p.getCoutEnvironnement());
+                            	System.out.println();
+                            	i++;
+        					}
+        				}
+        				else {
+        					int[] budgets = budgetsAleatoiresSecteurs();
+        					System.out.println("**********************************************************");
+        					System.out.println("* Budgets aléatoires(5 secteurs) :"+ budgets[0] + ", " + budgets[1] + ", " + budgets[2] + ", " + budgets[3] + ", " + budgets[4]);
+
+        					EquipeMunicipale equipe = new EquipeMunicipale();
+        					equipe.genererProjetsparSecteurs();
+        					Menu.presentationEquipeMunicipale(equipe, 2);
                         
-                        ArrayList<Projet> projets = equipe.getProjets();
-                        sac = convertisseur.ProjetVersSacADosSecteur(projets, budgets);
-                      //Affichage des projets proposés
-                        System.out.println("\n** Projets proposés par l'équipe municipale **");
+        					ArrayList<Projet> projets = equipe.getProjets();
+        					sac = convertisseur.ProjetVersSacADosSecteur(projets, budgets);
+        					//Affichage des projets proposés
+        					System.out.println("\n** Projets proposés par l'équipe municipale **");
 
-                        int i = 1;
-                        for (Projet p : projets) {
-                            System.out.println("Projet " + i + " :");
-                            System.out.println("  Secteur : " + p.getSecteur());
-                            System.out.println("  Bénéfice : " + p.getBenefice());
-                            System.out.println("  Coût économique : " + p.getCoutEco());
-                            System.out.println();
-                            i++;
-                        }
-                    }
+        					int i = 1;
+        					for (Projet p : projets) {
+        						System.out.println("Projet " + i + " :");
+        						System.out.println("  Secteur : " + p.getSecteur());
+        						System.out.println("  Bénéfice : " + p.getBenefice());
+        						System.out.println("  Coût économique : " + p.getCoutEco());
+        						System.out.println();
+        						i++;
+        					}
+        				}
 
-                    System.out.println("Notre sac a dos est prêt, notre equipe municipale a proposé :" + sac.getObjets().size()+" projets.\n");
+        				System.out.println("Notre sac a dos est prêt, notre equipe municipale a proposé :" + sac.getObjets().size()+" projets.\n");
 
-                    SacADos solution = resoudre(sac, menu, sc, typeContraintes);
-                    if (solution != null) {
-                    	System.out.println("***************************************************************");
-                        System.out.println("\n** Résultat des Objets choisis apres la methode gloutonne. **");
+        				SacADos solution = resoudre(sac, menu, sc, typeContraintes);
+        				if (solution != null) {
+        					System.out.println("***************************************************************");
+                    		System.out.println("** Résultat des Objets choisis apres la methode gloutonne. **");
                         
-                        int i = 1;
-                        for (Objet obj : solution.getObjets()) {
-                        	System.out.println("Objet " + i + " :");
-                        	System.out.println("  Utilité : " + obj.getUtilite());	
+                    		int i = 1;
+                    		for (Objet obj : solution.getObjets()) {
+                    			System.out.println("Objet " + i + " :");
+                    			System.out.println("  Utilité : " + obj.getUtilite());	
 
-                        	int[] couts = obj.getCouts();
-                        	if(typeContraintes == 1) {
-                        		for (int c = 0; c < couts.length; c++) {
-                        			System.out.println("  Coût[" + c + "] : " + couts[c]);	
-                        		}
-                        	}
-                        	else {
-                        		for(int j=0; j<5;j++) {
-                        			if(couts[j]!=0) {
-                        				System.out.println("  Coût économique :"+ couts[j]);
+                    			int[] couts = obj.getCouts();
+                        		if(typeContraintes == 1) {
+                        			for (int c = 0; c < couts.length; c++) {
+                        				System.out.println("  Coût[" + c + "] : " + couts[c]);	
                         			}
                         		}
-                        	}
+                        		else {
+                        			for(int j=0; j<5;j++) {
+                        				if(couts[j]!=0) {
+                        					System.out.println("  Coût économique :"+ couts[j]);
+                        				}
+                        			}
+                        		}
 
-                        	i++;
-                     }
+                        		i++;
+                    		}
 
                     }
                 	
                     
-                    int choixHC = menu.choixHillClimbing(sc);
-                    clearScreen();
-                    if (choixHC == 1 || choixHC == 2) {
-                        HillClimbingS hc = new HillClimbingS();
-
-                        // S = objets de la solution gloutonne
-                        // O = tous les objets du sac initial
-                        // budgets = budgets du sac initial
-                        SacADos solutionHC;
-
-                        if (choixHC == 1) {
-                            solutionHC = hc.solve(solution.getObjets(), sac.getObjets(), sac.getBudgets());
-                        } else {
-                            solutionHC = hc.solveAlea(solution.getObjets(), sac.getObjets(), sac.getBudgets());
-                        }
-
-                        System.out.println("\n--- Résultat après Hill Climbing ---");
-
-                        int j = 1;
-                        for (Objet obj : solutionHC.getObjets()) {
-                            System.out.println("Objet " + j + " : utilité=" + obj.getUtilite());
-                            int[] couts = obj.getCouts();
-                            for (int c = 0; c < couts.length; c++) {
-                                System.out.println("  coût[" + c + "]=" + couts[c]);
-                            }
-                            System.out.println();
-                            j++;
-                        }
-                                         }
+        				solution = appliquerHillClimbing(sac, solution, menu, sc, typeContraintes);
                     
-                    int choixfinal =menu.reveniraumenuprincipal(sc);
-                    if(choixfinal==0) {
-                    	quitter=true;
-                    	clearScreen();
-                    	System.out.println("Au revoir a bientot !!");
-                    }
-                    break;
-                }
+                    
+        				int choixfinal =menu.reveniraumenuprincipal(sc);
+        				if(choixfinal==0) {
+        					quitter=true;
+        					clearScreen();
+        					System.out.println("\n*******************");
+            				System.out.println("MERCI A BIENTOT !");
+        				}
+        				break;
+        			}
 
-                case 2: {
-                    // ============================
-                    // CAS 2 : LECTURE DE FICHIER
-                    // ============================
-                    System.out.println("Origine choisie : Lecture de fichier");
+        			case 2: {
+        				
+        				//lecture de fichier
+        				System.out.println("Origine choisie : Lecture de fichier");
 
-                    System.out.print("Nom/chemin du fichier : ");
-                    sc.nextLine(); // nettoie le \n laissé par nextInt()
-                    String fichier = sc.nextLine();
+        				System.out.print("Nom/chemin du fichier : ");
+                   
+        				String fichier = sc.nextLine();
 
-                    VersSacADos convertisseur = new VersSacADos();
-                    SacADos sac = convertisseur.FichierVersSacADos(fichier);
+        				VersSacADos convertisseur = new VersSacADos();
+    					SacADos sac = null;
 
-                    if (sac != null) {
-                    	System.out.println("***************************************************************");
-                        System.out.println("\n** Liste d'objets lu dans le fichier **");
+        				try {
+        					sac = convertisseur.FichierVersSacADos(fichier);
+        				} 
+        				catch (FileNotFoundException e) {
+        				    System.out.println("Erreur : fichier introuvable.");
+        				    break;
+        				} 
+        				catch (RuntimeException e) {
+        				    System.out.println("Erreur : format du fichier incorrect.");
+        				    break;
+        				}
+
+        				if (sac != null) {
+        					System.out.println("***************************************************************");
+        					System.out.println("\n** Liste d'objets lu dans le fichier **");
                         
-                        int i = 1;
-                        for (Objet obj : sac.getObjets()) {
-                        	System.out.println("Objet " + i + " :");
-                        	System.out.println("  Utilité : " + obj.getUtilite());	
+        					int i = 1;
+        					for (Objet obj : sac.getObjets()) {
+        						System.out.println("Objet " + i + " :");
+        						System.out.println("  Utilité : " + obj.getUtilite());	
 
-                        	int[] couts = obj.getCouts();
+        						int[] couts = obj.getCouts();
                         	
-                        	for (int c = 0; c < couts.length; c++) {
-                        		System.out.println("  Coût[" + c + "] : " + couts[c]);	
-                       		}
-                        	i++;
-                        }
+        						for (int c = 0; c < couts.length; c++) {
+        							System.out.println("  Coût[" + c + "] : " + couts[c]);	
+        						}
+        						i++;
+        					}
 
                         	
-                    }
-                    System.out.println("Notre sac a dos est prêt, le fichier a proposé :" + sac.getObjets().size()+" objets.\n");
+        				}
+        				System.out.println("Notre sac a dos est prêt, le fichier a proposé :" + sac.getObjets().size()+" objets.\n");
 
-                    SacADos solution = resoudre(sac, menu, sc, 1);
-                    if (solution != null) {
-                    	System.out.println("***************************************************************");
-                        System.out.println("\n** Résultat des Objets choisis apres la methode gloutonne. **");
+        				SacADos solution = resoudre(sac, menu, sc, 1);
+        				if (solution != null) {
+                    		System.out.println("***************************************************************");
+                    		System.out.println("\n** Résultat des Objets choisis apres la methode gloutonne. **");
                         
-                        int i = 1;
-                        for (Objet obj : solution.getObjets()) {
-                        	System.out.println("Objet " + i + " :");
-                        	System.out.println("  Utilité : " + obj.getUtilite());	
+                    		int i = 1;
+                    		for (Objet obj : solution.getObjets()) {
+                    			System.out.println("Objet " + i + " :");
+                    			System.out.println("  Utilité : " + obj.getUtilite());	
 
-                        	int[] couts = obj.getCouts();
+                    			int[] couts = obj.getCouts();
                         	
-                        	for (int c = 0; c < couts.length; c++) {
-                        		System.out.println("  Coût[" + c + "] : " + couts[c]);	
-                       		}
-                        	i++;
-                        }
-
+                    			for (int c = 0; c < couts.length; c++) {
+                    				System.out.println("  Coût[" + c + "] : " + couts[c]);	
+                    			}
+                    			i++;
+                    		}
+                     
                         	
-                    }
-                    break;
-                }
+        				}
+                    
+        				solution = appliquerHillClimbing(sac, solution, menu, sc,1);
 
-                case 0:
-                    quitter = true;
-                    System.out.println("MERCI A BIENTOT !");
-                    break;
+        				break;
+        			}
 
-                default:
-                    System.out.println("Choix invalide.");
-                    break;
-            }
+        			case 0:
+        				quitter = true;
+        				clearScreen();
+        				System.out.println("\n*******************");
+        				System.out.println("MERCI A BIENTOT !");
+        				break;
+
+        			default:
+        				
+        				break;
+        		}
             
-        } while (!quitter);
-
-        sc.close();
+        	} while (!quitter);
+        }
+        catch (Exception e) {
+            System.out.println("Une erreur inattendue est survenue.");
+        }
     }
 }

@@ -1,4 +1,4 @@
-package gloutonsolvertest;
+package solveur.glouton;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test;
 
 import sacADos.Objet;
 import sacADos.SacADos;
-import solveur.glouton.*;
 
 
 public class GloutonRetraitSolverTest {
@@ -60,6 +59,7 @@ public class GloutonRetraitSolverTest {
         assertTrue(solution.getObjets().contains(o1));
         assertTrue(solution.getObjets().contains(o2));
     }
+    
     // R1 – solution déjà admissible (rien à retirer)
     @Test
     public void solutionDejaAdmissible() {
@@ -229,10 +229,9 @@ public class GloutonRetraitSolverTest {
         public void testReAjoutApresRetrait() {
             int[] budgets = {10, 10, 10};
 
-            // voir analyse : on finit normalement avec o1 et o3
-            Objet o1 = new Objet(10, new int[]{6, 0, 0}); // très intéressant
-            Objet o2 = new Objet(9,  new int[]{6, 0, 0}); // intermédiaire
-            Objet o3 = new Objet(4,  new int[]{4, 0, 0}); // moins intéressant mais pas trop cher
+            Objet o1 = new Objet(10, new int[]{6, 0, 0}); 
+            Objet o2 = new Objet(9,  new int[]{6, 0, 0}); 
+            Objet o3 = new Objet(4,  new int[]{4, 0, 0}); 
 
             List<Objet> objets = new ArrayList<>();
             objets.add(o1);
@@ -242,7 +241,7 @@ public class GloutonRetraitSolverTest {
             SacADos sac = new SacADos(budgets.length, budgets, objets);
             SacADos solution=solver.solve(sac);
 
-            // On s’attend à ce que o2 soit finalement exclu, et que o1 + o3 restent
+            // On s’attend à ce que o2 soit finalement exclu, et que o1et o3 restent
             assertTrue(solution.getObjets().contains(o1));
             assertTrue(solution.getObjets().contains(o3));
             assertFalse(solution.getObjets().contains(o2));
@@ -256,9 +255,9 @@ public class GloutonRetraitSolverTest {
             assertTrue(total[0] <= budgets[0]);
         }
 
-        /** Objet avec utilité nulle : il doit être sacrifié si on doit retirer quelqu’un */
+        /** Objet avec utilité nulle: il doit être sacrifié si on doit retirer quelqu’un*/
         @Test
-        public void testR15_objetUtiliteNulle() {
+        public void objetUtiliteNulle() {
             int[] budgets = {5, 5, 5};
 
             Objet o1 = new Objet(0,  new int[]{3, 3, 3});  // utilité nulle
@@ -275,15 +274,15 @@ public class GloutonRetraitSolverTest {
             assertTrue(solution.getObjets().contains(o2));
             assertFalse(solution.getObjets().contains(o1));
         }
-        /** Tous les objets dépassent individuellement un budget → solution vide */
+        /** Tous les objets dépassent individuellement un budget donc la solution doit etre vide */
         @Test
         public void testTousObjetsIndividuellementTropChers() {
             int[] budgets = {5, 5, 5};
 
             // Chaque objet dépasse au moins un des budgets
-            Objet o1 = new Objet(10, new int[]{6, 1, 1}); // eco trop cher
-            Objet o2 = new Objet(8,  new int[]{1, 6, 1}); // env trop cher
-            Objet o3 = new Objet(7,  new int[]{1, 1, 6}); // soc trop cher
+            Objet o1 = new Objet(10, new int[]{6, 1, 1}); //eco trop cher
+            Objet o2 = new Objet(8,  new int[]{1, 6, 1}); //env trop cher
+            Objet o3 = new Objet(7,  new int[]{1, 1, 6}); //soc trop cher
 
             List<Objet> objets = new ArrayList<>();
             objets.add(o1);
@@ -293,11 +292,10 @@ public class GloutonRetraitSolverTest {
             SacADos sac = new SacADos(budgets.length, budgets, objets);
             SacADos solution=solver.solve(sac);
 
-            assertTrue(solution.getObjets().isEmpty(),
-                    "Si chaque objet dépasse un budget, la solution doit être vide.");
+            assertTrue(solution.getObjets().isEmpty(),"Si chaque objet dépasse un budget, la solution doit être vide.");
         }
 
-        /** Budgets très grands : on doit garder tous les objets (aucun retrait, aucun ajout) */
+        /** Budgets très grands : on doit garder tous les objets(aucun retrait, aucun ajout) */
         @Test
         public void testBudgetsTresGrands_gardeTousLesObjets() {
             int[] budgets = {1_000, 1_000, 1_000};
@@ -314,8 +312,7 @@ public class GloutonRetraitSolverTest {
             SacADos sac = new SacADos(budgets.length, budgets, objets);
             SacADos solution=solver.solve(sac);
 
-            assertEquals(objets.size(), solution.getObjets().size(),
-                    "Avec des budgets énormes, tous les objets doivent être conservés.");
+            assertEquals(objets.size(), solution.getObjets().size(),"Avec des budgets énormes, tous les objets doivent être conservés.");
             assertTrue(solution.getObjets().containsAll(objets));
         }
 
@@ -346,14 +343,14 @@ public class GloutonRetraitSolverTest {
             SacADos sol2 = solver.solve(sac2);
 
             // On compare les ensembles (pas l’ordre)
-            assertEquals(sol1.getObjets().size(), sol2.getObjets().size(),
-                    "Changer l’ordre de la liste ne doit pas changer la taille de la solution.");
-            assertTrue(sol1.getObjets().containsAll(sol2.getObjets()) && sol2.getObjets().containsAll(sol1.getObjets()),
-                    "Changer l’ordre de la liste ne doit pas changer l’ensemble des objets sélectionnés.");
+            assertEquals(sol1.getObjets().size(), sol2.getObjets().size(), "Changer l’ordre de la liste ne doit pas changer la taille de la solution.");
+            assertTrue(sol1.getObjets().containsAll(sol2.getObjets()) && sol2.getObjets().containsAll(sol1.getObjets()), "Changer l’ordre de la liste ne doit pas changer l’ensemble des objets sélectionnés.");
         }
         
+        /**Test d’un cas général avec plusieurs objets et 3 dimensions de budget
+         * On vérifie que la solution respecte bien les budgets et conserve les objets attendus.*/
         @Test
-        public void solve_4Objets_respecteBudgets_etGardeObjetsAttendus() {
+        public void Objets_respecteBudgets_etGardeObjetsAttendus() {
             int[] budgets = {10, 10, 10};
 
             Objet o1 = new Objet(10, new int[]{5, 3, 2});
@@ -368,12 +365,9 @@ public class GloutonRetraitSolverTest {
             objets.add(o2);
 
             SacADos sac = new SacADos(budgets.length, budgets, objets);
-
             SacADos solution = solver.solve(sac);
-
             assertNotNull(solution, "La solution ne doit pas être null");
 
-            // Vérifie les budgets
             int[] total = new int[budgets.length];
             for (Objet o : solution.getObjets()) {
                 for (int d = 0; d < budgets.length; d++) {
@@ -381,15 +375,17 @@ public class GloutonRetraitSolverTest {
                 }
             }
             for (int d = 0; d < budgets.length; d++) {
-                assertTrue(total[d] <= budgets[d],
-                        "Budget dépassé en dimension " + d + " : " + total[d] + " > " + budgets[d]);
+                assertTrue(total[d] <= budgets[d]);
             }
 
-            // Vérifie les objets attendus (adapte si ton algo choisit autre chose)
             assertTrue(solution.getObjets().contains(o1), "o1 doit être dans la solution");
             assertTrue(solution.getObjets().contains(o4), "o2 doit être dans la solution");
         }
     
+
+        /**Test du solveur avec une dimension plus grande(5 budgets)
+         * On vérifie que l’algorithme fonctionne correctement même avec plus de contraintes.
+         */
         @Test
         void solve_4Objets_dimension5_respecteBudgets() {
 
@@ -398,7 +394,7 @@ public class GloutonRetraitSolverTest {
             Objet o1 = new Objet(20, new int[]{1, 2, 2, 2, 2});
             Objet o2 = new Objet(15, new int[]{5, 1, 2, 1, 2});
             Objet o3 = new Objet(12, new int[]{4, 3, 3, 2, 1});
-            Objet o4 = new Objet(30, new int[]{9, 0, 0, 0,0 }); // trop cher
+            Objet o4 = new Objet(30, new int[]{9, 0, 0, 0,0 }); 
 
             List<Objet> objets = new ArrayList<>();
             objets.add(o1);
@@ -407,14 +403,11 @@ public class GloutonRetraitSolverTest {
             objets.add(o4);
 
             SacADos sac = new SacADos(5, budgets, objets);
-
             SacADos solution = solver.solve(sac);
 
             assertNotNull(solution, "La solution ne doit pas être null");
 
-            // Vérification des budgets (5 dimensions)
             int[] coutsTotaux = new int[5];
-
             for (Objet o : solution.getObjets()) {
                 for (int d = 0; d < 5; d++) {
                     coutsTotaux[d] += o.getCouts()[d];
@@ -422,30 +415,12 @@ public class GloutonRetraitSolverTest {
             }
 
             for (int d = 0; d < 5; d++) {
-                assertTrue(
-                    coutsTotaux[d] <= budgets[d],
-                    "Budget dépassé en dimension " + d +
-                    " : " + coutsTotaux[d] + " > " + budgets[d]
-                );
+                assertTrue(coutsTotaux[d] <= budgets[d]);
             }
             assertTrue(solution.getObjets().contains(o1), "o1 doit être dans la solution");
-            assertTrue(solution.getObjets().contains(o4), "o2 doit être dans la solution");
+            assertTrue(solution.getObjets().contains(o4), "o4 doit être dans la solution");
         }
     
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
 
 }

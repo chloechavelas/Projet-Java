@@ -50,7 +50,7 @@ public class Expert extends Personne{
 		ArrayList<Projet> projets = new ArrayList<>();
 
 	    // Nombre aléatoire de projets proposés par l'expert 
-	    int nbProjets = 1 + rand.nextInt(3);
+	    int nbProjets = 1 + rand.nextInt(30);
 
 	    for (int i = 0; i < nbProjets; i++) {
 	        Secteur secteurChoisi = listeSecteur[rand.nextInt(listeSecteur.length)];
