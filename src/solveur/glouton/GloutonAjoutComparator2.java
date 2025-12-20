@@ -39,7 +39,7 @@ public class GloutonAjoutComparator2 implements Comparator<Objet>{
 		 }
 		 if (maxCout == 0) {
 			 System.out.println("ERREUR : somme des coûts = 0 pour l'objet " + o.getId() +". On ne peut pas diviser par 0");
-			 return (double) o.getUtilite()/0.1;
+			 return (double) o.getUtilite()/0.5;
 	      }
 		 return (double) o.getUtilite() / maxCout;
 	 }

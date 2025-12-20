@@ -13,13 +13,13 @@ public class testjuniFichierversSac {
 
     @Test
     void testjunitfichierverssacados() throws Exception {
-
+    	
         // Lire le sac depuis le fichier
         VersSacADos vs = new VersSacADos();
         SacADos s = vs.FichierVersSacADos("pb5.dat");
 
-        assertNotNull(s, "Le sac lu ne doit pas être null");
-        assertTrue(s.getDimension() > 0, "Dimension doit être > 0");
+        assertNotNull(s,"Le sac lu ne doit pas être null");
+        assertTrue(s.getDimension()>0, "Dimension doit être > 0");
         assertEquals(s.getDimension(), s.getBudgets().length, "budgets.length doit = dimension");
         assertFalse(s.getObjets().isEmpty(), "Le sac doit contenir des objets");
 

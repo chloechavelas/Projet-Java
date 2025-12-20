@@ -11,6 +11,9 @@ import java.util.ArrayList;
 
 public class TestProjetVersSacADos {
 	
+	/**
+	 * Test méthode ProjetVersObjet
+	 */
 	@Test
     public void testProjetVersObjet_OK() {
 
@@ -22,7 +25,10 @@ public class TestProjetVersSacADos {
         assertEquals(10, o.getUtilite());
         assertArrayEquals(new int[]{20, 3, 5}, o.getCouts());
     }
-
+	
+	/**
+	 * Test méthode ProjetVersSacADosTypeCouts
+	 */
     @Test
     public void testProjetVersSacADosTypeCouts_OK() {
 
@@ -39,10 +45,10 @@ public class TestProjetVersSacADos {
         assertArrayEquals(budgets, sac.getBudgets());
     }
 
-    /* 
-     * TESTS OPTION 2 : budgets par secteur
-      */
-
+    
+    /**
+	 * Test méthode ProjetVersSacADosSecteur
+	 */
     @Test
     public void testProjetVersSacADosSecteur_OK() {
 
@@ -59,7 +65,7 @@ public class TestProjetVersSacADos {
 
         int[] couts = sac.getObjets().get(0).getCouts();
 
-        // seul le secteur Santé consomme le coût économique
+        // seul le secteur Santé utilise le coût économique
         assertEquals(40, couts[1]);
         assertEquals(0, couts[0]);
         assertEquals(0, couts[2]);
@@ -67,10 +73,11 @@ public class TestProjetVersSacADos {
         assertEquals(0, couts[4]);
     }
 
-    /* 
-     * TESTS DES EXCEPTIONS
-     */
+    // Tests des exceptions
 
+    /**
+     * Test lorsque le projet est NULL
+     */
     @Test
     public void testProjetVersObjet_ProjetNull() {
 
@@ -79,6 +86,9 @@ public class TestProjetVersSacADos {
         assertThrows(IllegalArgumentException.class, () -> {vs.ProjetVersObjet(null);});
     }
 
+    /**
+     * Test lorsque la liste de projets est NULL
+     */
     @Test
     public void testProjetVersSacADos_ListeNull() {
 
@@ -87,7 +97,10 @@ public class TestProjetVersSacADos {
 
         assertThrows(IllegalArgumentException.class, () -> {vs.ProjetVersSacADos(null, budgets);});
     }
-
+    
+    /**
+     * Tests lorsque la liste de budgets est NULL
+     */
     @Test
     public void testProjetVersSacADos_BudgetsNull() {
 
@@ -97,6 +110,9 @@ public class TestProjetVersSacADos {
         assertThrows(IllegalArgumentException.class, () -> {vs.ProjetVersSacADos(projets, null);});
     }
 
+    /**
+     * Test lorsqu'il y a un projet NULL parmis la liste de projets passé en argument
+     */
     @Test
     public void testProjetVersSacADos_ProjetNullDansListe() {
 
@@ -108,7 +124,10 @@ public class TestProjetVersSacADos {
 
         assertThrows(IllegalArgumentException.class, () -> {vs.ProjetVersSacADos(projets, budgets);});
     }
-
+    
+    /**
+     * Test de ProjetVersSacADosSecteur lorsque la dimension de budgets est incorrecte
+     */
     @Test
     public void testProjetVersSacADosSecteur_BudgetsInvalides() {
 
