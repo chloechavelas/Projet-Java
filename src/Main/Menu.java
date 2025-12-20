@@ -6,11 +6,19 @@ import equipe.EquipeMunicipale;
 import equipe.Expert;
 
 public class Menu {
+	/**
+	 * Méthode permettant de lire un entier saisi par l’utilisateur.
+	 * Elle vérifie que la saisie est bien un nombre et qu’il se situe dans l’intervalle [min, max]. Tant que la saisie est invalide, l’utilisateur est invité à recommencer.
+	 * @param sc le scanner utilisé pour la saisie clavier
+	 * @param min la valeur minimale autorisée
+	 * @param max la valeur maximale autorisée
+	 * @return un entier valide compris entre min et max
+	 */
 	private int lireEntier(Scanner sc, int min, int max){
 	    while (true) {
 	        try {
-	            String s = sc.nextLine().trim();   // on lit une ligne
-	            int nb=Integer.parseInt(s);        // on convertit
+	            String s = sc.nextLine().trim();  
+	            int nb=Integer.parseInt(s);//on convertit en un int 
 	            if (nb < min || nb >max) {
 	                System.out.println("Veuillez entrer un nombre entre " + min + " et " + max + ".");
 	            } 
@@ -24,7 +32,12 @@ public class Menu {
 	    }
 	}
 
-	
+	/**
+	 * Affiche le menu principal permettant de choisir l’origine des données.
+	 * L’utilisateur peut soit générer les données via l’équipe municipale, soit lire les données à partir d’un fichier.
+	 * @param sc le scanner utilisé pour la saisie utilisateur
+	 * @return le choix de l’utilisateur concernant l’origine des données
+	 */
 	public int menuOrigineDonnees(Scanner sc) {
 		System.out.println("**********************************");
 		System.out.println("**CHOIX DE L'ORIGINE DES DONNEES**\n");
@@ -34,7 +47,12 @@ public class Menu {
 		return lireEntier(sc,0,2);
 	}
 	
-	
+	/**
+	 * Permet à l’utilisateur de choisir le type de contraintes budgétaires.
+	 * Ce choix détermine la dimension du problème, soit par type d’impact, soit par secteur d’activité.
+	 * @param sc le scanner utilisé pour la saisie utilisateur
+	 * @return le type de contraintes choisi ou un retour au menu précédent
+	 */
 	public int TypesContraintes(Scanner sc) {
 		System.out.println("\n*********************************");
 		System.out.println("**CHOIX DU TYPE DE CONTRAINTES**\n");
@@ -44,6 +62,12 @@ public class Menu {
 		return lireEntier(sc,0,2);
 	}
 	
+	/**
+	 * Affiche les informations principales de l’équipe municipale.
+	 * La présentation varie selon le type de contraintes choisi :affichage des évaluateurs pour les impacts ou uniquement de l’évaluateur économique pour les secteurs.
+	 * @param equipe l’équipe municipale à présenter
+	 * @param typeContraintes le type de contraintes sélectionné
+	 */
 	public static void presentationEquipeMunicipale(EquipeMunicipale equipe, int typeContraintes) {
 		System.out.println("\n************************************");
 	    System.out.println("PRÉSENTATION DE L'ÉQUIPE MUNICIPALE\n");
@@ -53,7 +77,7 @@ public class Menu {
 	    System.out.println("  " + equipe.getElu());
 	    System.out.println();
 	    
-	    // Évaluateurs
+	    // Évaluateurs si jamais on a choisi budgets avec les 3 couts
 	    if(typeContraintes==1) {
 	    	System.out.println("Évaluateurs :");
 	    	System.out.println("  - " + equipe.getEvaluateur1());
@@ -61,6 +85,7 @@ public class Menu {
 	    	System.out.println("  - " + equipe.getEvaluateur3());
 	    	System.out.println();
 	    }
+	    //sinon on affiche que l'évaluateur economique si c'est budget par secteur
 	    else {
 	    	System.out.println("Évaluateur économique:");
 	    	System.out.println("  - " + equipe.getEvaluateur1());
@@ -75,7 +100,13 @@ public class Menu {
 
 	   
 	}
-
+	
+	/**
+	 * Permet à l’utilisateur de choisir la méthode de résolution du problème.
+	 * Il peut sélectionner une methode gloutonne par ajout ou par retrait, ou revenir au menu précédent.
+	 * @param sc le scanner utilisé pour la saisie utilisateur
+	 * @return le choix de la méthode de résolution
+	 */
 	public int choixSolver(Scanner sc) {
 		//choix methode de resolution
 		System.out.println("**********************************");
@@ -86,6 +117,12 @@ public class Menu {
 		return lireEntier(sc, 0,2);
 	}
 	
+	/**
+	 * Permet de choisir le critère utilisé par la methode gloutonne par ajout.
+	 * Le critère peut être basé sur la somme des coûts ou sur le coût maximal.
+	 * @param sc le scanner utilisé pour la saisie utilisateur
+	 * @return le critère de comparaison choisi
+	 */
 	public int critereGlouton(Scanner sc) {
 		System.out.println("\n**********************************");
 		System.out.println("**CHOIX CRITÈRE GLOUTON AJOUT**\n");
@@ -95,6 +132,12 @@ public class Menu {
 		return lireEntier(sc,0,2);
 	}
 	
+	/**
+	 * Propose à l’utilisateur d’améliorer la solution gloutonne obtenue à l’aide de la méthode de Hill Climbing.
+	 * L’utilisateur peut choisir de ne pas appliquer d’amélioration, ou d’utiliser une version classique ou aléatoire.
+	 * @param sc le scanner utilisé pour la saisie utilisateur
+	 * @return le choix concernant l’application du Hill Climbing
+	 */
 	public int choixHillClimbing(Scanner sc) {
 		System.out.println("\n**********************************");
 	    System.out.println("**AMELIORATION DE LA SOLUTION**\n");
@@ -104,6 +147,11 @@ public class Menu {
 	    return lireEntier(sc,0,2);
 	}
 	
+	/**
+	 * Affiche un menu de fin permettant à l’utilisateur de décider s’il souhaite quitter le programme ou revenir au menu principal.
+	 * @param sc le scanner utilisé pour la saisie utilisateur
+	 * @return le choix de l’utilisateur pour la suite de l’exécution
+	 */
 	public int reveniraumenuprincipal(Scanner sc) {
 		System.out.println("\n**************************************************************************");
 		System.out.println("** Fin de presentation : choisissez une des deux options pour la suite. **");

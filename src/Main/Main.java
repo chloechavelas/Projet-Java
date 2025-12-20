@@ -19,6 +19,11 @@ import HillClimbing.HillClimbingS;
 import HillClimbing.Voisin;
 
 public class Main {
+	/**
+	 * Méthode utilitaire permettant de nettoyer l’affichage du terminal.
+	 * Elle simule un "clear screen" en affichant plusieurs lignes vides
+	 * afin de rendre l’interface plus lisible pour l’utilisateur.
+	 */
 
 	private static void clearScreen() {
 	    for (int i = 0; i < 50; i++) {
@@ -26,32 +31,57 @@ public class Main {
 	    }
 	}
 	
+	/**
+	 * Génère aléatoirement des budgets pour le cas des contraintes par type d’impact
+	 * (économique, environnemental et social).
+	 * Les valeurs générées restent dans des bornes raisonnables afin de tester
+	 * différents scénarios du problème.
+	 *
+	 * @return un tableau de 3 budgets correspondant aux impacts
+	 */
+
 	private static int[] budgetsAleatoiresImpacts() {
 	    Random rand = new Random();
 
-	    int eco = 300 + rand.nextInt(300);   // 300..599
-	    int env = 300 + rand.nextInt(300);   // 300..599
-	    int soc = 300 + rand.nextInt(300);   // 300..599
+	    int eco = 300 + rand.nextInt(301);   // 300..600
+	    int env = 300 + rand.nextInt(301);   
+	    int soc = 300 + rand.nextInt(301);   
 
 	    int[] budgets = new int[] { eco, env, soc };
 	    return budgets;
 	}
 
-
+	/**
+	 * Génère aléatoirement des budgets pour le cas des contraintes par secteur.
+	 * Chaque secteur dispose d’un budget indépendant, généré dans une plage fixée
+	 * afin de garantir des tests variés mais cohérents.
+	 *
+	 * @return un tableau de 5 budgets correspondant aux secteurs
+	 */
 	private static int[] budgetsAleatoiresSecteurs() {
 	    Random rand = new Random();
 
-	    int sport = 200 + rand.nextInt(201);       
-	    int sante = 200 + rand.nextInt(201);       // 200..399
-	    int education = 200 + rand.nextInt(201);   // 200..399
-	    int culture = 200 + rand.nextInt(201);     // 200..399
-	    int attract = 200 + rand.nextInt(201);     // 200..399
+	    int sport = 200 + rand.nextInt(201);    // 200..400   
+	    int sante = 200 + rand.nextInt(201);       
+	    int education = 200 + rand.nextInt(201);   
+	    int culture = 200 + rand.nextInt(201);     
+	    int attract = 200 + rand.nextInt(201);     
 	    int[] budgets = new int[] { sport,sante,education,culture,attract };
 
 	    return budgets;
 	}
 
 
+	/**
+	 * Applique une amélioration par Hill Climbing à une solution gloutonne existante.
+	 * La solution gloutonne est utilisée comme solution initiale et peut être améliorée soit par un Hill Climbing classique, soit par une version aléatoire, selon le choix de l’utilisateur.
+	 * @param sac le sac à dos initial contenant tous les objets
+	 * @param solution la solution gloutonne obtenue précédemment
+	 * @param menu l’objet Menu permettant de récupérer les choix utilisateur
+	 * @param sc le scanner pour la saisie utilisateur
+	 * @param typeContraintes le type de contraintes utilisé (impacts ou secteurs)
+	 * @return la solution améliorée ou la solution initiale si Hill Climbing non appliqué
+	 */
 	private static SacADos appliquerHillClimbing(SacADos sac, SacADos solution, Menu menu, Scanner sc, int typeContraintes) {
 
 	    if (solution == null) {
@@ -61,7 +91,6 @@ public class Main {
 
 	    int choixHC = menu.choixHillClimbing(sc);
 	    clearScreen();
-
 	    if (choixHC != 1 && choixHC != 2) {
 	        // 0 => ne pas appliquer HC
 	        return solution;
@@ -91,9 +120,7 @@ public class Main {
 	    System.out.println("* Somme des utilités après Hill Climbing : " + valeurClimbing + "\n");
 
 	    // Affichage des objets retenus
-	  
-        
-        System.out.println("* Résultat des Objets choisis apres Hill Climbing:");
+	    System.out.println("* Résultat des Objets choisis apres Hill Climbing:");
             
         int i = 1;
         for (Objet obj : solutionHC.getObjets()) {
@@ -120,7 +147,15 @@ public class Main {
 	}
 
 	
-    // Helper : évite de dupliquer le code "choix solveur + exécution"
+	/**
+	 * Lance la résolution du problème du sac à dos à l’aide d’une méthode gloutonne.
+	 * L’utilisateur peut choisir entre un glouton par ajout ou un glouton par retrait, ainsi que le critère de comparaison utilisé lorsque cela est nécessaire.
+	 * @param sac le sac à dos à résoudre
+	 * @param menu l’objet Menu pour récupérer les choix utilisateur
+	 * @param sc le scanner pour la saisie utilisateur
+	 * @param typeContraintes le type de contraintes choisi
+	 * @return la solution obtenue ou null si retour au menu
+	 */
     private static SacADos resoudre(SacADos sac, Menu menu, Scanner sc, int typeContraintes) {
 
        
@@ -132,7 +167,7 @@ public class Main {
         // ici, choixSolveur est forcément 1 ou 2
 
 
-        // 5) Exécution du solveur
+        //Exécution du solveur
         SacADos solution = null;
 
         switch (choixSolveur) {
@@ -204,6 +239,12 @@ public class Main {
 
         return solution;
     }
+
+    /**
+     * Cette méthode gère le déroulement global de l’application : affichage des menus, création des données, appel des algorithmes de résolution et affichage des résultats.
+     * Elle permet à l’utilisateur de configurer le problème étape par étape et d’exécuter les différentes méthodes de résolution.
+     * @param args arguments de la ligne de commande 
+     */
 
     public static void main(String[] args){
 

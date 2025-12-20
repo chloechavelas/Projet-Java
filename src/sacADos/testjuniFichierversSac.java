@@ -9,8 +9,14 @@ import solveur.glouton.GloutonAjoutComparator;
 import solveur.glouton.GloutonAjoutSolver;
 import solveur.glouton.GloutonRetraitSolver;
 
+/**
+ * Classe de test JUnit permettant de vérifier la lecture d’un sac à dos depuis un fichier ainsi que la validité de la solution produite par l’algorithme glouton par retrait.
+ */
 public class testjuniFichierversSac {
 
+	/**
+	 * Test global : lecture du fichier, résolution, et vérification que les budgets sont respectés.
+	 */
     @Test
     void testjunitfichierverssacados() throws Exception {
     	
@@ -24,9 +30,9 @@ public class testjuniFichierversSac {
         assertFalse(s.getObjets().isEmpty(), "Le sac doit contenir des objets");
 
         //Lancer glouton retrait
-        GloutonAjoutComparator comp = new GloutonAjoutComparator(s.getDimension());
+        GloutonAjoutComparator comp =new GloutonAjoutComparator(s.getDimension());
         GloutonAjoutSolver ajoutSolver = new GloutonAjoutSolver(comp);
-        GloutonRetraitSolver retraitSolver = new GloutonRetraitSolver(ajoutSolver);
+        GloutonRetraitSolver retraitSolver= new GloutonRetraitSolver(ajoutSolver);
 
         SacADos solution = retraitSolver.solve(s);
 
