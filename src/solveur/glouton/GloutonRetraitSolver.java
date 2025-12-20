@@ -34,38 +34,6 @@ public class GloutonRetraitSolver{
 		this.ajoutSolver = ajoutSolver;
 	}
 	
-	/** 
-	 * On parcourt la liste et  pour chaque position i on cherche l’objet
-	 * le moins intéressant parmi les indices [i, fin] selon le comparator
-	 * de retrait. Une fois trouvé, on échange cet objet avec celui placé à i.
-	 * Au final, la liste est triée du moins au plus intéressant pour permettre
-	 * de retirer en premier les objets qui pénalisent le plus les budgets.
-	 */
-	
-	/**
-	 * Trie les objets du moins au plus intéressant selon le comparator de retrait.
-	 * Utilise un tri par sélection (selection sort).
-	 * @param liste liste des objets à trier
-	 * @param comp comparator définissant l'ordre du retrait
-	
-	
-	private void triRetrait(List<Objet> liste, GloutonRetraitComparator comp) {
-		int n = liste.size();
-	    for (int i = 0; i < n; i++) {
-	    	int indexMoinsBon = i;
-	        for (int j = i + 1; j < n; j++) {
-	        	if (comp.compare(liste.get(j), liste.get(indexMoinsBon)) < 0) {
-	                   indexMoinsBon = j;
-	            }
-	        }
-	        Objet courant = liste.get(i);
-	        Objet moinsBon = liste.get(indexMoinsBon);
-	        liste.set(i, moinsBon);
-	        liste.set(indexMoinsBon, courant);
-	    }
-	}
-	*/
-	
 	/**
 	 * Calcule la somme des coûts (economique, environnemental, social)
 	 * pour un ensemble d’objets.
@@ -86,10 +54,8 @@ public class GloutonRetraitSolver{
 	
 	
 	/**
-	 * Vérifie si l’ensemble S dépasse au moins un des budgets.
+	* Vérifie si l’ensemble S dépasse au moins un des budgets.
 	* La fonction retourne 1 si une des sommes des objets actuellement contenu pour un certains coût dépasse son budget associé
-
-
 	 * @param S ensemble courant d’objets
 	 * @param budgets budgets à respecter
 	 * @return true si un dépassement est constaté
@@ -104,15 +70,12 @@ public class GloutonRetraitSolver{
 			}
 		}
 	    return test;
-	    //là ça renvoie vrai si toutes les conditions sont respectées
+	    //Renvoie vrai si toutes les conditions sont respectées
 	}
 	
 	/**
-	 * Applique l’algorithme glouton par retrait :
-	 * en  copiant la liste initiale,
-	 * puis trier du moins au plus intéressant,
-	 * et  retire les objets jusqu’à faisabilité,
-	 * enfin l'algorithme complète la solution via un glouton par ajout.
+	 * Applique l’algorithme glouton par retrait : en  copiant la liste initiale, puis trier du moins au plus intéressant,
+	 * et  retire les objets jusqu’à faisabilité, enfin l'algorithme complète la solution via un glouton par ajout.
 	 * @param objets liste d’objets initiale
 	 * @param budgets budgets à respecter
 	 * @return liste d’objets constituant une solution faisable
@@ -123,18 +86,17 @@ public class GloutonRetraitSolver{
 		int k=sac.getDimension();
 		int[] budgets=sac.getBudgets();
 
-		List<Objet> S = new ArrayList<>(sac.getObjets());//c'est pas optimal parce que je le recalcule à chaque fois donc j'aimerai bien le calculer que dans la methode tri une seule fois
-	    GloutonRetraitComparator compRetrait = new GloutonRetraitComparator(budgets, S);//on transmet S au comparateur pour qu'il puisse calculer L et fmv
-	    //triRetrait(S, compRetrait);
+		List<Objet> S = new ArrayList<>(sac.getObjets());
+	    GloutonRetraitComparator compRetrait = new GloutonRetraitComparator(budgets, S);//On transmet S au comparateur pour qu'il puisse calculer L et fmv
 	    Collections.sort(S, compRetrait);
         List<Objet> L1 = new ArrayList<>();
         while (depasseBudget(S, budgets, k) && !S.isEmpty()) {
-        	Objet o = S.get(0);// l'objet le moins intéressant (déjà trié)
-	        L1.add(o); // on stocke l'objet retiré
-	        S.remove(0); // on le retire de S
+        	Objet o = S.get(0);// Objet le moins intéressant (déjà trié)
+	        L1.add(o); // On stocke l'objet retiré
+	        S.remove(0); // On le retire de S
 	    }
 
-        // on enlève le dernier objet retiré pour ne pas le re-considérer dans l'ajout
+        // On enlève le dernier objet retiré pour ne pas le reconsidérer dans l'ajout
 	    if (!L1.isEmpty()) {
 	           L1.remove(L1.size() - 1);
 	    }
@@ -148,8 +110,6 @@ public class GloutonRetraitSolver{
 	    SacADos sacL1 = new SacADos(k, nvbudgets, L1);
         SacADos L2 = ajoutSolver.solve(sacL1);
 
-	    
-	  //  List<Objet> L2 = ajoutSolver.solve(L1, nvbudgets); // fais la methode d'ajout une fois que c'est trié
 	    List<Objet> resultat =new ArrayList<>(L2.getObjets());
 	    resultat.addAll(S);
 	    SacADos sacfinal= new SacADos(k,budgets, resultat);

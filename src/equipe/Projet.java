@@ -108,6 +108,7 @@ public class Projet {
 	}
 	
 	// Setter pour chaque attribut 
+	
 	public void setBenefice(int benefice) {
 	    this.benefice = benefice;
 	}

@@ -13,12 +13,11 @@ public class EquipeMunicipale {
     private Evaluateur evaluateur2;
     private Evaluateur evaluateur3;
     private Elu elu;
-    private Expert listeExperts[]; // voir si faire une ArrayList à la place
+    private Expert listeExperts[]; 
 
     /**
      * Constructeur vide (utilisé pour créer une équipe non initialisée).
      */
-   
     public EquipeMunicipale() {
     }
 
@@ -66,8 +65,7 @@ public class EquipeMunicipale {
     public void genererProjets() {
         projets.clear();
         
-        if (listeExperts == null || listeExperts.length == 0
-                || elu == null || evaluateur1 == null || evaluateur2 == null || evaluateur3 == null) {
+        if (listeExperts == null || listeExperts.length == 0 || elu == null || evaluateur1 == null || evaluateur2 == null || evaluateur3 == null) {
             initialiserParDefaut();
         }
         
@@ -130,7 +128,7 @@ public class EquipeMunicipale {
     }
     
     /**
-     * 
+     * Permet d'initialiser de l'équipe municipale lorsque le budget ne prend en compte que le coût économique (1 budget par secteur)
      */
     private void initialiserParDefautSecteurs() {
     	evaluateur1 = new Evaluateur("Makhloufi", "Lydia", 35, Evaluateur.Specialisation.ECONOMIQUE);
@@ -148,7 +146,7 @@ public class EquipeMunicipale {
     }
     
     /**
-     * Permet au Main de récupérer les projets générés.
+     * Permet au Main de récupérer les projets générés
      */
     public ArrayList<Projet> getProjets() {
         return projets;

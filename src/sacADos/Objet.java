@@ -10,11 +10,9 @@ import java.util.List;
 public class Objet {
 
 	private int utilite;
-	private int[] couts;// a enlever 
-	private int id; // identifiant
+	private int[] couts; 
+	private int id; // Identifiant de l'objet
 	private static int count = 0;
-	
-	//faire erreur pour que nb cout = taille budget
 	
 	public Objet() {}
 	
@@ -26,6 +24,14 @@ public class Objet {
 
 	public Objet(int utilite, int[] couts) {
 		
+		if (couts == null) {
+	        throw new IllegalArgumentException("Erreur: Le tableau des coûts ne peut pas être null");
+	    }
+
+	    if (couts.length == 0) {
+	        throw new IllegalArgumentException("Erreur: Le tableau des coûts doit contenir au moins un élément");
+	    }
+		
 		this.utilite=utilite;
 		this.couts=couts;
 		this.id = count;
@@ -34,7 +40,7 @@ public class Objet {
 		
 	}
 	
-	// petite fonction utilitaire pour afficher un objet sac à dos
+	// Méthode utilitaire pour afficher un objet sac à dos
 	public void afficherObjet() {
 	    int[] c = this.getCouts();
 	    if(c.length==3) {
@@ -74,6 +80,9 @@ public class Objet {
 	 *
 	 * */
 	public int[] getCouts() {
+		 if (couts == null) {
+		        throw new IllegalStateException("Erreur: Les coûts de l'objet ne sont pas initialisés");
+		    }
   		return couts;
 	 }
 	
@@ -85,9 +94,6 @@ public class Objet {
   		return id;
 	 }
 	 
-	 //méthode à ajouter dans git
-	 // voir si déplacer dans sac plutôt
-	 // à tester
 	 /**
 	  * Indique si un ensemble d'objet respecte un budget donné
 	  * @param objets
@@ -97,8 +103,28 @@ public class Objet {
 	  */
 	 public static boolean respectBudget(List<Objet> objets, int B, int C) {
 		 
+		 if (objets == null) {
+		        throw new IllegalArgumentException("Erreur: La liste d'objets ne peut pas être null");
+		  }
+
+		  if (C < 0) {
+		        throw new IllegalArgumentException("Erreur: l'indice de coût ne peut pas être négatif");
+		   }
+		 
 		 int sommeCout = 0;
 		 for (Objet o : objets) {
+			 
+			 if (o == null) {
+		            throw new IllegalArgumentException("La liste contient un objet null");
+		        }
+
+		      
+			 
+			 if (C >= o.getCouts().length) {
+		            throw new IllegalArgumentException(
+		                "l'indice de coût " + C + " est hors limites pour l'objet " + o.getId());
+		        }
+			 
 		      
 			 int coutO = o.getCouts()[C];
 			 sommeCout += coutO;

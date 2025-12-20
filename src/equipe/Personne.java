@@ -13,7 +13,7 @@ public abstract class Personne {
 
 	
 	/**
-     * Constructeur vide (constructeur par défaut).
+     * Constructeur vide (constructeur par défaut)
      */
 	public Personne(){
 	}
