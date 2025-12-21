@@ -7,6 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;//Permet d'utiliser la classe Scanner qui se trouve dans le package java.util
 
+/**
+ * @author Lydia Chloe Zein
+**/
+
+/**
+ * Classe permettant de transformer les projets ou les données issues d’un fichier en objets utilisables par les algorithmes de résolution. 
+ */
 
 public class VersSacADos {
 	

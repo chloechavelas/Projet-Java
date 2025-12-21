@@ -2,6 +2,15 @@ package equipe;
 import java.util.Random;
 import java.util.ArrayList;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * Classe représentant un expert.
+ * L'expert est spécialisé dans un ou plusieurs secteurs.
+ */
+
 
 public class Expert extends Personne{
 	

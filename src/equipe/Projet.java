@@ -1,5 +1,13 @@
 package equipe;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * Classe représentant un projet, qui est caractérisé par un bénéfice et trois coûts (économique, environnemental, social)
+ */
+
 public class Projet {
 	private String titre;
 	private String description;

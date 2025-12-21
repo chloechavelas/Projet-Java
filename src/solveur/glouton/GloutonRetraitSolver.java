@@ -1,12 +1,6 @@
 package solveur.glouton;
 
-/**
-* Solveur glouton par retrait.
-* On part de S = tous les objets. Après tri du moins au plus intéressant,
-* On retire les objets tant que les budgets ne sont pas respectés.
-* Une fois S faisable, on relance un glouton par ajout pour compléter
-* la solution avec les objets encore utiles qui rentrent dans les budgets.
-*/
+
 import sacADos.Objet;
 import sacADos.SacADos;
 import java.util.ArrayList;

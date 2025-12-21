@@ -3,12 +3,14 @@ package sacADos;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+* @author Lydia Chloe Zein
+**/
 
 /**
-* @author Lydia
-* @version 1
-*
-* */
+ * Classe représentant un sac à dos.
+ * Elle regroupe l’ensemble des objets ainsi que les budgets associés à chaque contrainte.
+ */
 
 public class SacADos {
 

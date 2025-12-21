@@ -2,10 +2,12 @@ package sacADos;
 import java.util.List;
 
 /**
-* @author Lydia
-* @version 1
-*
-* */
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * Classe représentant les objets, caractérisé par leur utilité et leurs coûts notamment.
+ */
 
 public class Objet {
 
@@ -19,7 +21,6 @@ public class Objet {
 	/** Constructeur
 	 * @param utilite utilité de l'objet
 	 * @param couts tableau avec les trois coûts de l'objet (économique, environnemental, social)
-	 *
 	 * */
 
 	public Objet(int utilite, int[] couts) {

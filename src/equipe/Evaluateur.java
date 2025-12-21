@@ -3,6 +3,10 @@ package equipe;
 import java.util.Random;
 
 /**
+* @author Lydia Chloe Zein
+**/
+
+/**
  * Classe représentant un évaluateur.
  * Chaque évaluateur est spécialisé dans un type de coût
  * (économique, social ou environnemental).

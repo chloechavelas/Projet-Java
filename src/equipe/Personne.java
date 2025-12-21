@@ -1,6 +1,10 @@
 package equipe;
 
 /**
+* @author Lydia Chloe Zein
+**/
+
+/**
  * Classe abstraite représentant une personne de l'équipe municipale.
  * Une personne possède un nom, un prénom et un âge.
  * Les classes Elu, Expert et Evaluateur en héritent.

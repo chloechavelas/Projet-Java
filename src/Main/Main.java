@@ -19,9 +19,16 @@ import HillClimbing.HillClimbingS;
 import HillClimbing.Voisin;
 
 /**
- * Main qui permet l'execution de tout le programme
-*@author Lydia Chloe Zein
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * Class Main
+ *  Elle permet de lancer le programme et d’effectuer les différentes étapes de son exécution.
+ *  Son rôle est de coordonner les actions principales, comme la création des données, l’appel des méthodes de résolution et l’affichage des résultats.
  */
+
+
 public class Main {
 	/**
 	 * Méthode utilitaire permettant de nettoyer l’affichage du terminal.

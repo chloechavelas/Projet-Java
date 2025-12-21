@@ -10,6 +10,14 @@ import org.junit.jupiter.api.Test;
 import sacADos.Objet;
 import sacADos.SacADos;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * Classe test de la méthode solveAlea
+ */
+
 public class TestSolveAlea {
    
    

@@ -4,6 +4,15 @@ import java.util.List;
 
 import sacADos.Objet;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * Classe représentant un voisin.
+ * Cette classe permet d’implémenter certaines méthodes propres au type ‘Voisin’ qui correspond à une liste d'objets.
+ */
+
 public class Voisin {
 	
 	private List<Objet> voisin;

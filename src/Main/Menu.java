@@ -4,10 +4,16 @@ import java.util.Scanner;
 
 import equipe.EquipeMunicipale;
 import equipe.Expert;
+
 /**
- * Menu qui contient les methodes qui permettent d'interagir avec l'utilisateur
- * @author Lydia Chloe Zein
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * La classe Menu est dédiée à l’interaction avec l’utilisateur.
+ * Elle affiche les différents menus et récupère les choix effectués.
  */
+
 public class Menu {
 	/**
 	 * Méthode permettant de lire un entier saisi par l’utilisateur.

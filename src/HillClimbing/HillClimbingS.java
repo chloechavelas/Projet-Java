@@ -6,6 +6,16 @@ import sacADos.Objet;
 import sacADos.SacADos;
 import java.util.Collections;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
+/**
+ * Classe implémentant la méthode de Hill Climbing
+ * Cette classe manipule des voisins, implémente des fonctions qui gèrent des listes d’objets et permet d’améliorer une solution optimale, 
+ * ici obtenue au préalable grâce aux méthodes gloutonnes. 
+ */
+
 
 
 public class HillClimbingS {
@@ -14,9 +24,9 @@ public class HillClimbingS {
 	
 	/**
 	 * Permet d'obtenir une liste qui contient les objets de O qui ne sont pas dans S
-	 * @param O
-	 * @param S
-	 * @return une liste d'objet : O\S
+	 * @param O Liste d'objets principale
+	 * @param S Liste d'objet que l'on ne souhaite pas avoir avoir dans notre ensemble final
+	 * @return une liste d'objet contenant les éléments de O qui ne sont pas dans S (O\S)
 	 */
 	public List<Objet> Difference(List<Objet> O, List<Objet> S){
 		
@@ -66,9 +76,9 @@ public class HillClimbingS {
 	
 	/**
 	 * Prend en argument une liste S d'objet et une autre liste A d'objet et va remplacer successivement les objets de S par les objets de A pour générer les voisins de S
-	 * @param S
-	 * @param A
-	 * @param nbVoisins
+	 * @param S Liste d'objets dont on veut déterminer les voisins
+	 * @param A Liste d'objets que l'on va ajouter sucessivement et un par un à S pour obtenir un voisin
+	 * @param nbVoisins Nombre de voisins que l'on souhaite générer
 	 * @return une liste de voisin de S
 	 */
 	public List<Voisin> CreationListeVoisins(List<Objet> S, List<Objet> A, int nbVoisins, int [] budgets) {

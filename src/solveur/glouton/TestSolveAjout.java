@@ -10,6 +10,15 @@ import sacADos.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
+
+/**
+ * Classe test de la méthode solve par la méthode gloutonne par ajout.
+ */
+
 
 public class TestSolveAjout {
 	
