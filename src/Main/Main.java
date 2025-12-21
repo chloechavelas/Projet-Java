@@ -18,6 +18,10 @@ import solveur.glouton.GloutonRetraitSolver;
 import HillClimbing.HillClimbingS;
 import HillClimbing.Voisin;
 
+/**
+ * Main qui permet l'execution de tout le programme
+*@author Lydia Chloe Zein
+ */
 public class Main {
 	/**
 	 * Méthode utilitaire permettant de nettoyer l’affichage du terminal.

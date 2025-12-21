@@ -4,7 +4,10 @@ import java.util.Scanner;
 
 import equipe.EquipeMunicipale;
 import equipe.Expert;
-
+/**
+ * Menu qui contient les methodes qui permettent d'interagir avec l'utilisateur
+ * @author Lydia Chloe Zein
+ */
 public class Menu {
 	/**
 	 * Méthode permettant de lire un entier saisi par l’utilisateur.
