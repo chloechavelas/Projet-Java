@@ -152,22 +152,37 @@ public class EquipeMunicipale {
         return projets;
     }
     
+    /** getter pour l'attribut Elu
+	 * @return Elu
+	 * */
     public Elu getElu() {
         return elu;
     }
-
+    
+    /** getter pour l'attribut evaluateur1
+   	 * @return evaluateur1
+   	 * */
     public Evaluateur getEvaluateur1() {
         return evaluateur1;
     }
 
+    /** getter pour l'attribut evaluateur2
+   	 * @return evaluateur2
+   	 * */
     public Evaluateur getEvaluateur2() {
         return evaluateur2;
     }
 
+    /** getter pour l'attribut evaluateur3
+   	 * @return evaluateur3
+   	 * */
     public Evaluateur getEvaluateur3() {
         return evaluateur3;
     }
 
+    /** getter pour l'attribut listeExperts
+   	 * @return listeExperts
+   	 * */
     public Expert[] getListeExperts() {
         return listeExperts;
     }

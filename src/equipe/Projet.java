@@ -85,7 +85,6 @@ public class Projet {
 	
 	/** getter pour l'attribut coutEnvironnement
 	 * @return coutEnvironnement
-	 *
 	 * */
 	public int getCoutEnvironnement() {
  		 return coutEnvironnement;

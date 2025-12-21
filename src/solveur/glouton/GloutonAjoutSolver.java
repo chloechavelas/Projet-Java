@@ -12,10 +12,8 @@ import java.util.List;
 import java.util.Collections;
 
 /**
-* @author Zein
-* @version 1
-*
-* */
+* @author Lydia Chloe Zein
+**/
 
 public class GloutonAjoutSolver{
 	private Comparator<Objet> comparator;
@@ -34,8 +32,7 @@ public class GloutonAjoutSolver{
 	
 	
 	/** Méthode qui applique la méthode de résolution gloutonne par ajout afin de déterminer un sous-ensemble d'objets qui rassemble les objets les plus intéressants tout en respectant les contraintes de budget
-	 * @param objets liste des objets dont il faut extraire un sous-ensemble qui sera la solution de notre problème
-	 * @param budgets tableau des différents budgets à respecter
+	 * @param sac sac d'objets dont il faut extraire un sac de sous-ensemble d'objets qui sera la solution de notre problème
 	 * @return solution sous-ensemble d'objets solution de notre problème
 	 * */
 

@@ -20,10 +20,8 @@ import java.util.List;
  */
 
 /**
-* @author Chloe
-* @version 1
-*
-* */
+* @author Lydia Chloe Zein
+**/
 
 public class GloutonRetraitComparator implements Comparator<Objet> {
 	

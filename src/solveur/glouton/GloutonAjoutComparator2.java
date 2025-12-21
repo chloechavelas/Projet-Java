@@ -5,6 +5,9 @@ import sacADos.Objet;
 import java.util.Comparator;
 import java.util.Random;
 
+/**
+* @author Lydia Chloe Zein
+**/
 public class GloutonAjoutComparator2 implements Comparator<Objet>{
 	
 	private Random random = new Random();

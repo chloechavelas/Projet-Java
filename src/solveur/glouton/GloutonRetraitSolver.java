@@ -21,10 +21,8 @@ import java.util.Collections;
  */
 
 /**
-* @author Chloe
-* @version 1
-*
-* */
+* @author Lydia Chloe Zein
+**/
 
 
 public class GloutonRetraitSolver{
@@ -90,8 +88,7 @@ public class GloutonRetraitSolver{
 	/**
 	 * Applique l’algorithme glouton par retrait : en  copiant la liste initiale, puis trier du moins au plus intéressant,
 	 * et  retire les objets jusqu’à faisabilité, enfin l'algorithme complète la solution via un glouton par ajout.
-	 * @param objets liste d’objets initiale
-	 * @param budgets budgets à respecter
+	 * @param sac a dos initial
 	 * @return liste d’objets constituant une solution faisable
 	 */
 

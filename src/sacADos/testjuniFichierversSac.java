@@ -34,7 +34,7 @@ public class testjuniFichierversSac {
         GloutonAjoutSolver ajoutSolver = new GloutonAjoutSolver(comp);
         GloutonRetraitSolver retraitSolver= new GloutonRetraitSolver(ajoutSolver);
 
-        SacADos solution = retraitSolver.solve(s);
+        SacADos solution =retraitSolver.solve(s);
 
         // la solution doit respecter les budgets
         assertNotNull(solution, "La solution ne doit pas être null");

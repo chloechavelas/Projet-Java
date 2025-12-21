@@ -9,7 +9,9 @@ import org.junit.jupiter.api.Test;
 import sacADos.Objet;
 import sacADos.SacADos;
 
-
+/**
+* @author Lydia Chloe Zein
+**/
 public class GloutonRetraitSolverTest {
 
     private GloutonRetraitSolver solver;

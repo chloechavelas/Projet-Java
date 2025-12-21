@@ -67,7 +67,7 @@ public class HillClimbingS {
 	/**
 	 * Prend en argument une liste S d'objet et une autre liste A d'objet et va remplacer successivement les objets de S par les objets de A pour générer les voisins de S
 	 * @param S
-	 * @param O
+	 * @param A
 	 * @param nbVoisins
 	 * @return une liste de voisin de S
 	 */
