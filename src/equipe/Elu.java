@@ -6,6 +6,7 @@ import java.util.Random;
  * Classe représentant un élu.
  * L'élu attribue un bénéfice global aux projets.
  */
+
 /**
 * @author Lydia Chloe Zein
 **/

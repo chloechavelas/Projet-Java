@@ -10,6 +10,10 @@ import solveur.glouton.GloutonAjoutSolver;
 import solveur.glouton.GloutonRetraitSolver;
 
 /**
+* @author Lydia Chloe Zein
+**/
+
+/**
  * Classe de test JUnit permettant de vérifier la lecture d’un sac à dos depuis un fichier ainsi que la validité de la solution produite par l’algorithme glouton par retrait.
  */
 public class testjuniFichierversSac {

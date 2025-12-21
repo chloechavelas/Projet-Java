@@ -1,6 +1,10 @@
 package equipe;
 import java.util.ArrayList;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
 
 /**
  * Classe représentant une équipe municipale composée :

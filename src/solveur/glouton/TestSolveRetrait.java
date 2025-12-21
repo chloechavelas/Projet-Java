@@ -11,6 +11,15 @@ import sacADos.SacADos;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+* @author Lydia Chloe Zein
+**/
+
+
+/**
+ * Classe test de la méthode solve par la méthode gloutonne par retrait.
+ */
+
 public class TestSolveRetrait {
 	
 	private GloutonRetraitSolver solver;

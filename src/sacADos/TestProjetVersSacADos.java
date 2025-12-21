@@ -9,6 +9,15 @@ import equipe.Secteur;
 
 import java.util.ArrayList;
 
+/**
+* @author Lydia Chloe Zein
+*/
+
+
+/**
+ * Classe de test JUnit permettant de vérifier les méthodes convertissant les projets en sac à dos.
+ */
+
 public class TestProjetVersSacADos {
 	
 	/**

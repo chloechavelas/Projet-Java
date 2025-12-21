@@ -1,12 +1,6 @@
 package solveur.glouton;
 
-/**
-* Comparator utilisé pendant la phase de retrait.
-* Il classe les objets du moins au plus intéressant en utilisant la fonction
-* fmv = utilité / coût maximal
-* Les objets qui aggravent le plus les dépassements de budget sont donc retirés en premier. Les égalités sont départagées par l'environnement,
-* puis le social (si l'attribut cout est de taille 3), puis aléatoirement.
-*/
+
 import java.util.Comparator;
 import java.util.Random;
 import sacADos.Objet;
@@ -14,10 +8,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Constructeur du comparator de retrait
- * @param budgets tableau des budgets
- * @param S ensemble courant d'objets
- */
+* Comparator utilisé pendant la phase de retrait.
+* Il classe les objets du moins au plus intéressant en utilisant la fonction
+* fmv = utilité / coût maximal
+* Les objets qui aggravent le plus les dépassements de budget sont donc retirés en premier. Les égalités sont départagées par l'environnement,
+* puis le social (si l'attribut cout est de taille 3), puis aléatoirement.
+*/
+
 
 /**
 * @author Lydia Chloe Zein
@@ -32,7 +29,11 @@ public class GloutonRetraitComparator implements Comparator<Objet> {
 	private List<Objet> S; // S = liste d'objets courante, nécessaire pour calculer L et fmv
     private final List<Integer> L;
 
-	
+    /**
+     * Constructeur du comparator de retrait
+     * @param budgets tableau des budgets
+     * @param S ensemble courant d'objets
+     */
 	public GloutonRetraitComparator(int[] budgets, List<Objet> S) {
 		if (budgets == null) {
             throw new IllegalArgumentException("Erreur : le tableau des budgets ne peut pas être null.");

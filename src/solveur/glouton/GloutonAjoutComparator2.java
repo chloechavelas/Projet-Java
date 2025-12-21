@@ -8,6 +8,16 @@ import java.util.Random;
 /**
 * @author Lydia Chloe Zein
 **/
+
+/**
+* Comparator utilisé pour la méthode gloutonne par ajout.
+* Il compare deux objets en calculant une fonction d’intérêt
+* (utilité / maximum des coûts) afin de déterminer lequel est
+* prioritaire. En cas d’égalité, on départage d’abord sur le
+* coût environnemental, puis sur le coût social, et enfin au
+* hasard si tout est identique ou que l'attribut de coût n'est pas de taille 3.
+*/
+
 public class GloutonAjoutComparator2 implements Comparator<Objet>{
 	
 	private Random random = new Random();

@@ -1,8 +1,5 @@
 package solveur.glouton;
-/**
-* À partir d’une liste d’objets, on les trie ( içi nouus avons choisi le selection sort étudié en cours d'algorithme en L1) selon le comparator déjà défini, puis parcourt cette liste dans cet ordre
-* en ajoutant chaque objet tant que les trois contraintes de budget sont respectées. La méthode renvoie un ensemble d’objets sélectionnés de façon gloutonne.
-*/
+
 import sacADos.Objet;
 import sacADos.SacADos;
 
@@ -10,10 +7,17 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Collections;
-
+ 
 /**
 * @author Lydia Chloe Zein
 **/
+
+
+/**
+ * Classe implémentant la stratégie gloutonne par ajout :
+ * - tri des objets du plus au moins intéressant,
+ * - ajout jusqu’au non-respect des budgets,
+ */
 
 public class GloutonAjoutSolver{
 	private Comparator<Objet> comparator;
